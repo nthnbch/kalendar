@@ -118,6 +118,7 @@
     <string name="settings_version">Version</string>
     <string name="settings_latest">Neueste Version herunterladen</string>
     <string name="settings_source">Quellcode auf GitHub</string>
+    <string name="settings_sync_setup">Synchronisierung einrichten</string>
     <string name="lock_title">Kalendar entsperren</string>
     <string name="lock_text">Kalendar ist gesperrt.</string>
     <string name="lock_unlock">Entsperren</string>

@@ -46,7 +46,7 @@ import kotlinx.coroutines.launch
 import ch.nthnbch.kalendar.data.Settings.Theme
 
 /** Native names: a language must stay recognisable whatever the app is currently set to. */
-private val LANGUAGE_NAMES = mapOf("en" to "English", "fr" to "Français", "de" to "Deutsch", "es" to "Español")
+private val LANGUAGE_NAMES = mapOf("en" to "English", "fr" to "Français", "de" to "Deutsch", "es" to "Español", "it" to "Italiano")
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -138,6 +138,9 @@ fun SettingsScreen(onClose: () -> Unit) {
             }
             LinkRow(stringResource(R.string.settings_latest), Settings.LATEST_RELEASE_URL)
             LinkRow(stringResource(R.string.settings_source), Settings.REPO_URL)
+
+            HorizontalDivider(Modifier.padding(vertical = 8.dp))
+            LinkRow(stringResource(R.string.settings_sync_setup), Settings.SYNC_SETUP_URL)
         }
     }
 }

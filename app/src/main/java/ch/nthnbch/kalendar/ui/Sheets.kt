@@ -26,6 +26,11 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -152,20 +157,19 @@ fun isRecurring(snapshot: Snapshot, occurrence: Occurrence): Boolean =
 
 @Composable
 fun DeleteDialog(title: String, recurring: Boolean, onDelete: (Scope) -> Unit, onCancel: () -> Unit) {
+    if (recurring) {
+        ScopeDialog(
+            title = stringResource(R.string.delete_title), subtitle = title, destructive = true,
+            onPick = onDelete, onCancel = onCancel,
+        )
+        return
+    }
     AlertDialog(
         onDismissRequest = onCancel,
         title = { Text(stringResource(R.string.delete_title)) },
         text = { Text(title) },
         confirmButton = {
-            Column(horizontalAlignment = Alignment.End) {
-                if (recurring) {
-                    TextButton(onClick = { onDelete(Scope.THIS) }) { Text(stringResource(R.string.delete_this_one)) }
-                    TextButton(onClick = { onDelete(Scope.FOLLOWING) }) { Text(stringResource(R.string.scope_following)) }
-                    TextButton(onClick = { onDelete(Scope.ALL) }) { Text(stringResource(R.string.delete_series), color = MaterialTheme.colorScheme.error) }
-                } else {
-                    TextButton(onClick = { onDelete(Scope.ALL) }) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }
-                }
-            }
+            TextButton(onClick = { onDelete(Scope.ALL) }) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }
         },
         dismissButton = { TextButton(onClick = onCancel) { Text(stringResource(R.string.cancel)) } },
     )
@@ -173,14 +177,35 @@ fun DeleteDialog(title: String, recurring: Boolean, onDelete: (Scope) -> Unit, o
 
 @Composable
 fun EditScopeDialog(onPick: (Scope) -> Unit, onCancel: () -> Unit) {
+    ScopeDialog(title = stringResource(R.string.edit_which), subtitle = null, destructive = false, onPick = onPick, onCancel = onCancel)
+}
+
+/** Which occurrences a change applies to: three large tappable choices instead of a stack of text buttons. */
+@Composable
+private fun ScopeDialog(title: String, subtitle: String?, destructive: Boolean, onPick: (Scope) -> Unit, onCancel: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
     AlertDialog(
         onDismissRequest = onCancel,
-        title = { Text(stringResource(R.string.edit_which)) },
+        title = { Text(title, fontWeight = FontWeight.SemiBold) },
         text = {
-            Column {
-                TextButton(onClick = { onPick(Scope.THIS) }) { Text(stringResource(R.string.delete_this_one)) }
-                TextButton(onClick = { onPick(Scope.FOLLOWING) }) { Text(stringResource(R.string.scope_following)) }
-                TextButton(onClick = { onPick(Scope.ALL) }) { Text(stringResource(R.string.delete_series)) }
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant, maxLines = 2)
+                for ((scope, label) in listOf(
+                    Scope.THIS to R.string.delete_this_one, Scope.FOLLOWING to R.string.scope_following, Scope.ALL to R.string.delete_series,
+                )) {
+                    val strong = destructive && scope == Scope.ALL
+                    Surface(
+                        onClick = { onPick(scope) }, shape = RoundedCornerShape(16.dp),
+                        color = if (strong) colors.errorContainer else colors.surfaceContainerHighest,
+                        contentColor = if (strong) colors.onErrorContainer else colors.onSurface,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Row(Modifier.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(stringResource(label), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, Modifier.size(20.dp))
+                        }
+                    }
+                }
             }
         },
         confirmButton = {},

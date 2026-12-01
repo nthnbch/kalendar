@@ -12,7 +12,7 @@ Une application de calendrier Android **non officielle** pour un compte [Infoman
 
 ## Captures d'écran
 
-Thème clair et sombre (au choix dans les réglages, ou celui du système), ici en français ; l'app existe aussi en anglais, allemand et espagnol.
+Thème clair et sombre (au choix dans les réglages, ou celui du système), ici en français ; l'app existe aussi en anglais, allemand, espagnol et italien.
 
 <table>
   <tr>
@@ -62,7 +62,7 @@ Les widgets suivent le thème du système. Les données des captures sont fictiv
 - **Invitations** : voir l'organisateur et les réponses des invités, répondre (oui / peut-être / non), inviter des personnes par e-mail (les adresses déjà utilisées sont proposées la fois suivante). Le serveur envoie les courriels d'invitation et de réponse.
 - **Rappels** : notifications à l'heure voulue, même appareil en veille. Par défaut, un rappel 1 heure avant ; un nouvel événement dure 1 heure et commence à 06:00 (ou à l'heure pleine suivante, aujourd'hui).
 - **Réponses aux invitations** : une notification quand un invité répond (oui, peut-être, non) à une invitation que tu as envoyée. Il n'y a pas de « push » avec CalDAV : la réponse est repérée à la synchronisation suivante, au plus tard environ 15 minutes après.
-- **Langues** : français, anglais, allemand, espagnol. La langue du système par défaut, ou un choix dans les réglages.
+- **Langues** : français, anglais, allemand, espagnol, italien. La langue du système par défaut, ou un choix dans les réglages.
 - **Thème** : clair, sombre, ou celui du système.
 - **Verrouillage** : l'app peut demander ton empreinte, ton visage, ton code, ton schéma ou ton mot de passe d'écran. Les widgets restent visibles sur l'écran d'accueil.
 - **Widgets** : *Agenda* (les prochains événements, jour par jour) et *Mois* (grille du mois avec le nom des événements dans chaque case, navigation d'un mois à l'autre ; un appui sur le nom du mois ramène au mois courant).

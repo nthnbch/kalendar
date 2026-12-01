@@ -12,7 +12,7 @@ An **unofficial** Android calendar app for an [Infomaniak](https://www.infomania
 
 ## Screenshots
 
-Light and dark themes (chosen in the settings, or following the system), shown here in French; the app is also available in English, German and Spanish.
+Light and dark themes (chosen in the settings, or following the system), shown here in French; the app is also available in English, German, Spanish and Italian.
 
 <table>
   <tr>
@@ -62,7 +62,7 @@ The widgets follow the system theme. The data in the screenshots is fictional (s
 - **Invitations**: see the organizer and the guests' answers, reply (yes / maybe / no), invite people by e-mail (addresses you already used are suggested next time). The server sends the invitation and reply e-mails.
 - **Reminders**: notifications on time, even when the device is asleep. By default a reminder 1 hour before; a new event lasts 1 hour and starts at 06:00 (or at the next full hour, today).
 - **Replies to invitations**: a notification when a guest answers (yes, maybe, no) an invitation you sent. CalDAV has no push: the answer is spotted at the next synchronisation, about 15 minutes later at most.
-- **Languages**: French, English, German, Spanish. The system language by default, or a choice in the settings.
+- **Languages**: French, English, German, Spanish, Italian. The system language by default, or a choice in the settings.
 - **Theme**: light, dark, or the system's.
 - **App lock**: the app can ask for your fingerprint, face, PIN, pattern or screen password. The widgets stay visible on the home screen.
 - **Widgets**: *Agenda* (upcoming events, day by day) and *Month* (month grid with event names in each cell, month-to-month navigation; tapping the month name returns to the current month).

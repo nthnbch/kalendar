@@ -45,6 +45,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import ch.nthnbch.kalendar.R
+import ch.nthnbch.kalendar.data.Settings
 import ch.nthnbch.kalendar.data.InfomaniakAuth
 import ch.nthnbch.kalendar.data.Repository
 import ch.nthnbch.kalendar.data.SyncOutcome
@@ -162,7 +163,7 @@ fun LoginScreen(repository: Repository, redirect: InfomaniakAuth.Redirect?, onRe
                             else Text(stringResource(R.string.login_action))
                         }
                         TextButton(
-                            onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://config.infomaniak.com/"))) } },
+                            onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(Settings.SYNC_SETUP_URL))) } },
                             modifier = Modifier.fillMaxWidth(),
                         ) { Text(stringResource(R.string.login_open_assistant)) }
                     }

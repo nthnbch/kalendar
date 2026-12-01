@@ -134,6 +134,7 @@
     <string name="settings_version">Version</string>
     <string name="settings_latest">Télécharger la dernière version</string>
     <string name="settings_source">Code source sur GitHub</string>
+    <string name="settings_sync_setup">Configurer la synchronisation</string>
     <string name="lock_title">Déverrouiller Kalendar</string>
     <string name="lock_text">Kalendar est verrouillé.</string>
     <string name="lock_unlock">Déverrouiller</string>

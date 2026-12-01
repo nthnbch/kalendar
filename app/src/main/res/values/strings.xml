@@ -135,6 +135,7 @@
     <string name="settings_version">Version</string>
     <string name="settings_latest">Download the latest version</string>
     <string name="settings_source">Source code on GitHub</string>
+    <string name="settings_sync_setup">Sync setup</string>
     <string name="lock_title">Unlock Kalendar</string>
     <string name="lock_text">Kalendar is locked.</string>
     <string name="lock_unlock">Unlock</string>

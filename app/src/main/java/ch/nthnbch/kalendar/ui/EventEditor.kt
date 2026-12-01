@@ -21,6 +21,18 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Create
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Place
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Surface
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
@@ -28,7 +40,6 @@ import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -185,89 +196,102 @@ fun EventEditor(
     ) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding).imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             OutlinedTextField(
                 value = title, onValueChange = { title = it }, label = { Text(stringResource(R.string.field_title)) },
-                singleLine = true, modifier = Modifier.fillMaxWidth(),
+                singleLine = true, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp),
+                textStyle = MaterialTheme.typography.titleLarge,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
             )
             error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
             if (source?.isRecurring == true || scopeNow != Scope.ALL) {
-                Text(stringResource(when (scopeNow) {
-                    Scope.THIS -> R.string.editing_this
-                    Scope.FOLLOWING -> R.string.editing_following
-                    Scope.ALL -> R.string.editing_series
-                }), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.secondaryContainer).padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Icon(Icons.Filled.Refresh, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSecondaryContainer)
+                    Text(stringResource(when (scopeNow) {
+                        Scope.THIS -> R.string.editing_this
+                        Scope.FOLLOWING -> R.string.editing_following
+                        Scope.ALL -> R.string.editing_series
+                    }), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSecondaryContainer)
+                }
             }
 
-            Line(stringResource(R.string.all_day), onClick = { allDay = !allDay }) { Switch(checked = allDay, onCheckedChange = { allDay = it }) }
-            DateTimeLine(stringResource(R.string.starts), start, allDay, onDate = { picking = "start-date" }, onTime = { picking = "start-time" })
-            DateTimeLine(stringResource(R.string.ends), end, allDay, onDate = { picking = "end-date" }, onTime = { picking = "end-time" })
-            if (zone != ZoneId.systemDefault() && !allDay) {
-                Text(stringResource(R.string.in_zone, zone.id), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            FormCard {
+                Line(stringResource(R.string.all_day), Icons.Filled.DateRange, onClick = { allDay = !allDay }) { Switch(checked = allDay, onCheckedChange = { allDay = it }) }
+                DateTimeLine(stringResource(R.string.starts), start, allDay, onDate = { picking = "start-date" }, onTime = { picking = "start-time" })
+                DateTimeLine(stringResource(R.string.ends), end, allDay, onDate = { picking = "end-date" }, onTime = { picking = "end-time" })
+                if (zone != ZoneId.systemDefault() && !allDay) {
+                    Text(
+                        stringResource(R.string.in_zone, zone.id), Modifier.padding(start = 36.dp, bottom = 8.dp),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
-            HorizontalDivider()
 
-            val calendar = snapshot.calendar(calendarUrl)
-            Choice(
-                label = stringResource(R.string.field_calendar),
-                value = calendar?.name ?: stringResource(R.string.no_calendars),
-                dot = calendar?.let { Color(it.color) },
-                options = if (scopeNow == Scope.ALL) writable.map { it.url to it.name } else emptyList(),
-                onPick = { calendarUrl = it },
-            )
-            if (scopeNow != Scope.THIS) {
-                val known = REPEATS.firstOrNull { it.first == rrule }
+            FormCard {
+                val calendar = snapshot.calendar(calendarUrl)
                 Choice(
-                    label = stringResource(R.string.field_repeat),
-                    value = stringResource(known?.second ?: R.string.repeat_custom),
-                    options = REPEATS.map { (it.first ?: "") to stringResource(it.second) },
-                    onPick = { rrule = it.ifEmpty { null } },
+                    label = stringResource(R.string.field_calendar), icon = Icons.Filled.Menu,
+                    value = calendar?.name ?: stringResource(R.string.no_calendars),
+                    dot = calendar?.let { Color(it.color) },
+                    options = if (scopeNow == Scope.ALL) writable.map { it.url to it.name } else emptyList(),
+                    onPick = { calendarUrl = it },
+                )
+                if (scopeNow != Scope.THIS) {
+                    val known = REPEATS.firstOrNull { it.first == rrule }
+                    Choice(
+                        label = stringResource(R.string.field_repeat), icon = Icons.Filled.Refresh,
+                        value = stringResource(known?.second ?: R.string.repeat_custom),
+                        options = REPEATS.map { (it.first ?: "") to stringResource(it.second) },
+                        onPick = { rrule = it.ifEmpty { null } },
+                    )
+                }
+                Choice(
+                    label = stringResource(R.string.field_reminder), icon = Icons.Filled.Notifications,
+                    value = if (alarms.isEmpty()) stringResource(R.string.reminder_none) else alarms.joinToString(", ") { reminderLabel(context, it) },
+                    options = listOf("" to stringResource(R.string.reminder_none)) + REMINDERS.map { it.toString() to reminderLabel(context, it) },
+                    onPick = { alarms = it.toIntOrNull()?.let(::listOf).orEmpty() },
                 )
             }
-            Choice(
-                label = stringResource(R.string.field_reminder),
-                value = if (alarms.isEmpty()) stringResource(R.string.reminder_none) else alarms.joinToString(", ") { reminderLabel(context, it) },
-                options = listOf("" to stringResource(R.string.reminder_none)) + REMINDERS.map { it.toString() to reminderLabel(context, it) },
-                onPick = { alarms = it.toIntOrNull()?.let(::listOf).orEmpty() },
-            )
-            HorizontalDivider()
 
-            OutlinedTextField(
-                value = location, onValueChange = { location = it }, label = { Text(stringResource(R.string.field_where)) },
-                singleLine = true, modifier = Modifier.fillMaxWidth(),
-                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-            )
-            if (isOrganizer && scopeNow != Scope.THIS) {
-                OutlinedTextField(
-                    value = guests, onValueChange = { guests = it }, label = { Text(stringResource(R.string.field_guests)) },
-                    supportingText = { Text(stringResource(R.string.guests_hint)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    keyboardOptions = KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Email),
+            FormCard(Modifier.padding(top = 0.dp)) {
+                Spacer(Modifier.size(8.dp))
+                FormField(
+                    value = location, onValueChange = { location = it }, label = stringResource(R.string.field_where), icon = Icons.Filled.Place,
+                    singleLine = true,
                 )
-                val typed = guests.split(',', ';', '\n', ' ').map { it.trim().lowercase() }
-                val prefix = typed.lastOrNull().orEmpty()
-                val suggestions = knownGuests.filter { k -> k.lowercase() !in typed && (prefix.isEmpty() || k.lowercase().contains(prefix)) }.take(8)
-                if (suggestions.isNotEmpty()) {
-                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        for (email in suggestions) {
-                            androidx.compose.material3.SuggestionChip(
-                                onClick = {
-                                    val kept = guests.trimEnd().let { g -> if (prefix.isNotEmpty() && !g.endsWith(",")) g.dropLast(prefix.length).trimEnd(',', ' ') else g.trimEnd(',', ' ') }
-                                    guests = if (kept.isEmpty()) "$email, " else "$kept, $email, "
-                                },
-                                label = { Text(email) },
-                            )
+                if (isOrganizer && scopeNow != Scope.THIS) {
+                    FormField(
+                        value = guests, onValueChange = { guests = it }, label = stringResource(R.string.field_guests), icon = Icons.Filled.Person,
+                        supporting = stringResource(R.string.guests_hint),
+                        keyboardType = androidx.compose.ui.text.input.KeyboardType.Email,
+                    )
+                    val typed = guests.split(',', ';', '\n', ' ').map { it.trim().lowercase() }
+                    val prefix = typed.lastOrNull().orEmpty()
+                    val suggestions = knownGuests.filter { k -> k.lowercase() !in typed && (prefix.isEmpty() || k.lowercase().contains(prefix)) }.take(8)
+                    if (suggestions.isNotEmpty()) {
+                        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            for (email in suggestions) {
+                                androidx.compose.material3.SuggestionChip(
+                                    onClick = {
+                                        val kept = guests.trimEnd().let { g -> if (prefix.isNotEmpty() && !g.endsWith(",")) g.dropLast(prefix.length).trimEnd(',', ' ') else g.trimEnd(',', ' ') }
+                                        guests = if (kept.isEmpty()) "$email, " else "$kept, $email, "
+                                    },
+                                    label = { Text(email) },
+                                )
+                            }
                         }
                     }
                 }
+                FormField(
+                    value = notes, onValueChange = { notes = it }, label = stringResource(R.string.field_notes), icon = Icons.Filled.Create,
+                    minLines = 3,
+                )
+                Spacer(Modifier.size(4.dp))
             }
-            OutlinedTextField(
-                value = notes, onValueChange = { notes = it }, label = { Text(stringResource(R.string.field_notes)) },
-                minLines = 3, modifier = Modifier.fillMaxWidth(),
-                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-            )
             Spacer(Modifier.size(24.dp))
         }
     }
@@ -287,11 +311,46 @@ fun EventEditor(
     }
 }
 
+/** A rounded, slightly tinted group of related rows. */
 @Composable
-private fun Line(label: String, onClick: () -> Unit, trailing: @Composable () -> Unit) {
-    Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+private fun FormCard(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Surface(modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainerLow) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) { content() }
+    }
+}
+
+@Composable
+private fun RowIcon(icon: ImageVector) {
+    Icon(icon, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+    Spacer(Modifier.width(16.dp))
+}
+
+@Composable
+private fun Line(label: String, icon: ImageVector, onClick: () -> Unit, trailing: @Composable () -> Unit) {
+    Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        RowIcon(icon)
         Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
         trailing()
+    }
+}
+
+@Composable
+private fun FormField(
+    value: String, onValueChange: (String) -> Unit, label: String, icon: ImageVector,
+    singleLine: Boolean = false, minLines: Int = 1, supporting: String? = null,
+    keyboardType: androidx.compose.ui.text.input.KeyboardType = androidx.compose.ui.text.input.KeyboardType.Text,
+) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.Top) {
+        Box(Modifier.padding(top = 18.dp)) { RowIcon(icon) }
+        OutlinedTextField(
+            value = value, onValueChange = onValueChange, label = { Text(label) },
+            supportingText = supporting?.let { { Text(it) } },
+            singleLine = singleLine, minLines = minLines, modifier = Modifier.weight(1f), shape = RoundedCornerShape(14.dp),
+            keyboardOptions = KeyboardOptions(
+                capitalization = if (keyboardType == androidx.compose.ui.text.input.KeyboardType.Email) KeyboardCapitalization.None else KeyboardCapitalization.Sentences,
+                keyboardType = keyboardType,
+            ),
+        )
     }
 }
 
@@ -299,17 +358,22 @@ private fun Line(label: String, onClick: () -> Unit, trailing: @Composable () ->
 private fun DateTimeLine(label: String, value: LocalDateTime, allDay: Boolean, onDate: () -> Unit, onTime: () -> Unit) {
     val context = LocalContext.current
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Spacer(Modifier.width(36.dp))
         Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-        TextButton(onClick = onDate) { Text(Format.shortDate(value.toLocalDate())) }
-        if (!allDay) TextButton(onClick = onTime) { Text(Format.time(context, value.toLocalTime())) }
+        FilledTonalButton(onClick = onDate, contentPadding = PaddingValues(horizontal = 14.dp)) { Text(Format.shortDate(value.toLocalDate())) }
+        if (!allDay) {
+            Spacer(Modifier.width(8.dp))
+            FilledTonalButton(onClick = onTime, contentPadding = PaddingValues(horizontal = 14.dp)) { Text(Format.time(context, value.toLocalTime())) }
+        }
     }
 }
 
 @Composable
-private fun Choice(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit, dot: Color? = null) {
+private fun Choice(label: String, icon: ImageVector, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit, dot: Color? = null) {
     var open by remember { mutableStateOf(false) }
     Box {
-        Row(Modifier.fillMaxWidth().clickable { open = true }.padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().clickable { open = true }.padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            RowIcon(icon)
             Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
             if (dot != null) {
                 Box(Modifier.size(12.dp).clip(CircleShape).background(dot))

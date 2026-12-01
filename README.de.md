@@ -12,7 +12,7 @@ Eine **inoffizielle** Android-Kalender-App für ein [Infomaniak](https://www.inf
 
 ## Screenshots
 
-Heller und dunkler Modus (in den Einstellungen wählbar oder vom System übernommen), hier auf Französisch; die App gibt es auch auf Englisch, Deutsch und Spanisch.
+Heller und dunkler Modus (in den Einstellungen wählbar oder vom System übernommen), hier auf Französisch; die App gibt es auch auf Englisch, Deutsch, Spanisch und Italienisch.
 
 <table>
   <tr>
@@ -62,7 +62,7 @@ Die Widgets folgen dem System-Design. Die Daten in den Screenshots sind erfunden
 - **Einladungen**: Organisator und Antworten der Gäste sehen, antworten (Ja / Vielleicht / Nein), Personen per E-Mail einladen (bereits verwendete Adressen werden beim nächsten Mal vorgeschlagen). Der Server verschickt die Einladungs- und Antwort-Mails.
 - **Erinnerungen**: pünktliche Benachrichtigungen, auch wenn das Gerät schläft. Standardmässig eine Erinnerung 1 Stunde vorher; ein neuer Termin dauert 1 Stunde und beginnt um 06:00 (heute zur nächsten vollen Stunde).
 - **Antworten auf Einladungen**: eine Benachrichtigung, wenn ein Gast auf eine von dir gesendete Einladung antwortet (Ja, Vielleicht, Nein). CalDAV kennt kein Push: Die Antwort wird bei der nächsten Synchronisation erkannt, spätestens nach etwa 15 Minuten.
-- **Sprachen**: Französisch, Englisch, Deutsch, Spanisch. Standardmässig die Systemsprache, oder eine Wahl in den Einstellungen.
+- **Sprachen**: Französisch, Englisch, Deutsch, Spanisch, Italienisch. Standardmässig die Systemsprache, oder eine Wahl in den Einstellungen.
 - **Design**: hell, dunkel oder das des Systems.
 - **App-Sperre**: Die App kann nach Fingerabdruck, Gesicht, PIN, Muster oder Bildschirmpasswort fragen. Die Widgets bleiben auf dem Startbildschirm sichtbar.
 - **Widgets**: *Agenda* (die nächsten Termine, Tag für Tag) und *Monat* (Monatsraster mit den Terminnamen in jedem Feld, Navigation von Monat zu Monat; ein Tipp auf den Monatsnamen springt zum aktuellen Monat).
