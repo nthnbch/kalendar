@@ -17,7 +17,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
@@ -71,6 +76,8 @@ import ch.nthnbch.kalendar.R
 import ch.nthnbch.kalendar.data.Snapshot
 import ch.nthnbch.kalendar.ical.EventDraft
 import ch.nthnbch.kalendar.ical.EventResource
+import ch.nthnbch.kalendar.ical.QuickAdd
+import ch.nthnbch.kalendar.ical.QuickEvent
 import ch.nthnbch.kalendar.ical.Scope
 import kotlinx.coroutines.launch
 import java.time.Duration
@@ -147,6 +154,9 @@ fun EventEditor(
     }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
+    var quick by remember { mutableStateOf("") }
+    val quickFocus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { if (request.quick && resource == null) quickFocus.requestFocus() }
     var picking by remember { mutableStateOf<String?>(null) }
 
     fun setStart(value: LocalDateTime) {
@@ -154,6 +164,29 @@ fun EventEditor(
         val length = Duration.between(start, end)
         start = value
         end = value.plus(if (length.isNegative) Duration.ZERO else length)
+    }
+
+    /** Fills the form from the sentence typed in the quick-add field. */
+    fun applyQuick() {
+        val q = QuickAdd.parse(quick, LocalDate.now())
+        if (!q.understood && q.title.isBlank()) return
+        if (q.title.isNotBlank()) title = q.title
+        q.location?.let { location = it }
+        var day = q.date ?: start.toLocalDate()
+        if (q.allDay) {
+            allDay = true
+            start = day.atStartOfDay()
+            end = start
+        } else {
+            allDay = false
+            val time = q.start ?: start.toLocalTime()
+            var from = day.atTime(time)
+            // "at 9am" said at noon, with no date, means tomorrow.
+            if (q.date == null && q.start != null && from.isBefore(LocalDateTime.now())) from = from.plusDays(1)
+            start = from
+            end = q.endFor(from, DEFAULT_DURATION)
+        }
+        quick = ""
     }
 
     fun submit() {
@@ -198,6 +231,27 @@ fun EventEditor(
             Modifier.fillMaxSize().padding(padding).imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            if (resource == null) {
+                val preview = remember(quick) { if (quick.isBlank()) null else QuickAdd.parse(quick, LocalDate.now()) }
+                OutlinedTextField(
+                    value = quick, onValueChange = { quick = it }, label = { Text(stringResource(R.string.quick_label)) },
+                    placeholder = { Text(stringResource(R.string.quick_hint)) },
+                    singleLine = true, modifier = Modifier.fillMaxWidth().focusRequester(quickFocus), shape = RoundedCornerShape(16.dp),
+                    supportingText = preview?.let { p ->
+                        {
+                            Text(
+                                if (!p.understood) stringResource(R.string.quick_nothing) else quickSummary(context, p),
+                                color = if (p.understood) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    },
+                    trailingIcon = {
+                        if (quick.isNotBlank()) TextButton(onClick = ::applyQuick) { Text(stringResource(R.string.quick_apply)) }
+                    },
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { applyQuick() }),
+                )
+            }
             OutlinedTextField(
                 value = title, onValueChange = { title = it }, label = { Text(stringResource(R.string.field_title)) },
                 singleLine = true, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp),
@@ -425,4 +479,18 @@ private fun PickTime(initial: LocalTime, onDismiss: () -> Unit, onPick: (LocalTi
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
         text = { TimePicker(state) },
     )
+}
+
+/** "Thursday 3 December · 14:00–15:00 · Studio": what the quick-add field understood, for the user to check. */
+private fun quickSummary(context: android.content.Context, q: QuickEvent): String {
+    val parts = ArrayList<String>()
+    if (q.title.isNotBlank()) parts += q.title
+    q.date?.let { parts += Format.shortDate(it) }
+    when {
+        q.allDay -> parts += context.getString(R.string.all_day)
+        q.start != null -> parts += Format.time(context, q.start) + (q.end?.let { " – " + Format.time(context, it) } ?: "")
+    }
+    q.durationMinutes?.let { parts += "${it / 60}h${if (it % 60 != 0) (it % 60).toString().padStart(2, '0') else ""}" }
+    q.location?.let { parts += it }
+    return parts.joinToString(" · ")
 }

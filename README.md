@@ -55,7 +55,9 @@ Les widgets suivent le thème du système. Les données des captures sont fictiv
 
 ## Fonctionnalités
 
-- **Vues** : mois et agenda, plusieurs calendriers avec leurs couleurs, affichage ou masquage par calendrier.
+- **Vues** : mois, semaine, jour et agenda (menu en haut à droite), numéros de semaine et premier jour de la semaine au choix dans les réglages.
+- **Recherche** : par titre, lieu, notes ou invité, sans tenir compte des accents.
+- **Saisie rapide** : écris « Dentiste jeudi 14h chez Dr Martin » et le formulaire se remplit (français, anglais, allemand, espagnol, italien). Disponible aussi depuis l'icône de l'app (appui long) et la tuile des réglages rapides.
 - **Gestes** : glisser un événement vers la droite pour le modifier, vers la gauche pour le supprimer.
 - **Événements** : créer, modifier, supprimer ; journée entière, fuseaux horaires, lieu, notes, rappels.
 - **Séries récurrentes** : modifier ou supprimer *cette occurrence*, *celle-ci et les suivantes*, ou *toute la série*.

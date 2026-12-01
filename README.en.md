@@ -55,7 +55,9 @@ The widgets follow the system theme. The data in the screenshots is fictional (s
 
 ## Features
 
-- **Views**: month and agenda, several calendars with their colors, show or hide each calendar.
+- **Views**: month, week, day and agenda (menu at the top right); week numbers and first day of the week can be set in the settings.
+- **Search**: by title, place, notes or guest, ignoring accents.
+- **Quick add**: type “Dentist Thursday 2pm at Dr Martin” and the form fills itself in (French, English, German, Spanish, Italian). Also from the app icon (long-press) and a quick-settings tile.
 - **Gestures**: swipe an event right to edit it, left to delete it.
 - **Events**: create, edit, delete; all-day events, time zones, location, notes, reminders.
 - **Recurring series**: edit or delete *this occurrence*, *this and following*, or *the whole series*.

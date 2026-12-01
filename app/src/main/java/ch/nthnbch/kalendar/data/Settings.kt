@@ -50,6 +50,39 @@ object Settings {
         )
     }
 
+    /** First day of the week: null follows the region, otherwise 1 (Monday) … 7 (Sunday). */
+    @Volatile private var firstDay: java.time.DayOfWeek? = null
+    @Volatile private var weekNumbersOn = false
+
+    /** Reads the week settings once at startup so that formatting code does not need a Context. */
+    fun loadWeek(context: Context) {
+        firstDay = prefs(context).getInt("first_day", 0).takeIf { it in 1..7 }?.let(java.time.DayOfWeek::of)
+        weekNumbersOn = prefs(context).getBoolean("week_numbers", false)
+    }
+
+    fun firstDayOfWeek(): java.time.DayOfWeek =
+        firstDay ?: java.time.temporal.WeekFields.of(java.util.Locale.getDefault()).firstDayOfWeek
+
+    /** The explicit choice (1..7), or 0 for the region's default. */
+    fun firstDayChoice(): Int = firstDay?.value ?: 0
+    fun setFirstDay(context: Context, value: Int) {
+        prefs(context).edit().putInt("first_day", value).apply()
+        loadWeek(context)
+    }
+
+    fun weekNumbers(): Boolean = weekNumbersOn
+    fun setWeekNumbers(context: Context, enabled: Boolean) {
+        prefs(context).edit().putBoolean("week_numbers", enabled).apply()
+        loadWeek(context)
+    }
+
+    enum class View { MONTH, WEEK, DAY, AGENDA }
+
+    fun view(context: Context): View =
+        runCatching { View.valueOf(prefs(context).getString("view", null) ?: "MONTH") }.getOrDefault(View.MONTH)
+
+    fun setView(context: Context, view: View) = prefs(context).edit().putString("view", view.name).apply()
+
     fun appLock(context: Context): Boolean = prefs(context).getBoolean("app_lock", false)
     fun setAppLock(context: Context, enabled: Boolean) = prefs(context).edit().putBoolean("app_lock", enabled).apply()
 

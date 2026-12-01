@@ -158,6 +158,39 @@
     <string name="update_error">No se puede acceder a GitHub</string>
     <string name="update_notice">Abre Kalendar para descargarla e instalarla.</string>
     <string name="settings_changelog">Novedades</string>
+    <string name="search">Buscar</string>
+    <string name="search_hint">Buscar eventos</string>
+    <string name="search_none">No se encontraron eventos</string>
+    <string name="search_prompt">Busca en títulos, lugares, notas e invitados</string>
+    <string name="view_menu">Vista</string>
+    <string name="view_week">Vista semanal</string>
+    <string name="view_day">Vista diaria</string>
+    <string name="label_month">Mes</string>
+    <string name="label_week">Semana</string>
+    <string name="label_day">Día</string>
+    <string name="label_agenda">Agenda</string>
+    <string name="week_short">S%1$d</string>
+    <string name="settings_calendar">Calendario</string>
+    <string name="settings_first_day">Primer día de la semana</string>
+    <string name="settings_week_numbers">Números de semana</string>
+    <string name="settings_week_numbers_hint">Se muestran en las vistas de mes y semana</string>
+    <string name="quick_label">Entrada rápida</string>
+    <string name="quick_hint">p. ej. Dentista jueves 14h</string>
+    <string name="quick_apply">Rellenar el formulario</string>
+    <string name="quick_nothing">No se encontró fecha ni hora</string>
+    <string name="snooze">Posponer 10 min</string>
+    <string name="open">Abrir</string>
+    <string name="shortcut_new">Nuevo evento</string>
+    <string name="shortcut_search">Buscar</string>
+    <string name="tile_new">Nuevo evento</string>
+    <string-array name="changelog_1_5_0">
+        <item>Nuevo: búsqueda de eventos por título, lugar, notas o invitado</item>
+        <item>Nuevo: vistas de semana y día, desde la barra superior</item>
+        <item>Nuevo: entrada rápida: escribe «Dentista jueves 14h» y el formulario se rellena solo (francés, inglés, alemán, español, italiano)</item>
+        <item>Nuevo: botón «Posponer 10 min» en los recordatorios</item>
+        <item>Nuevo: elige el primer día de la semana y muestra los números de semana</item>
+        <item>Nuevo: accesos directos en el icono de la app y mosaico de ajustes rápidos para añadir un evento</item>
+    </string-array>
     <string-array name="changelog_1_4_2">
         <item>Nuevo: página «Novedades» en los ajustes, con los cambios de cada versión</item>
     </string-array>

@@ -155,6 +155,39 @@
     <string name="update_error">Could not reach GitHub</string>
     <string name="update_notice">Open Kalendar to download and install it.</string>
     <string name="settings_changelog">What\'s new</string>
+    <string name="search">Search</string>
+    <string name="search_hint">Search events</string>
+    <string name="search_none">No events found</string>
+    <string name="search_prompt">Search titles, places, notes and guests</string>
+    <string name="view_menu">View</string>
+    <string name="view_week">Week view</string>
+    <string name="view_day">Day view</string>
+    <string name="label_month">Month</string>
+    <string name="label_week">Week</string>
+    <string name="label_day">Day</string>
+    <string name="label_agenda">Agenda</string>
+    <string name="week_short">W%1$d</string>
+    <string name="settings_calendar">Calendar</string>
+    <string name="settings_first_day">First day of the week</string>
+    <string name="settings_week_numbers">Week numbers</string>
+    <string name="settings_week_numbers_hint">Show them in the month and week views</string>
+    <string name="quick_label">Quick add</string>
+    <string name="quick_hint">e.g. Dentist Thursday 2pm</string>
+    <string name="quick_apply">Fill in the form</string>
+    <string name="quick_nothing">No date or time found</string>
+    <string name="snooze">Snooze 10 min</string>
+    <string name="open">Open</string>
+    <string name="shortcut_new">New event</string>
+    <string name="shortcut_search">Search</string>
+    <string name="tile_new">New event</string>
+    <string-array name="changelog_1_5_0">
+        <item>New: search events by title, place, notes or guest</item>
+        <item>New: week and day views, switch from the top bar</item>
+        <item>New: quick add: type “Dentist Thursday 2pm” and the form fills itself in (French, English, German, Spanish, Italian)</item>
+        <item>New: “Snooze 10 min” button on reminders</item>
+        <item>New: choose the first day of the week and show week numbers</item>
+        <item>New: shortcuts on the app icon and a quick-settings tile to add an event</item>
+    </string-array>
     <string-array name="changelog_1_4_2">
         <item>New: “What\'s new” page in settings, listing the changes of each version</item>
     </string-array>

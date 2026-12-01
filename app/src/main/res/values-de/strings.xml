@@ -154,6 +154,39 @@
     <string name="update_error">GitHub nicht erreichbar</string>
     <string name="update_notice">Öffne Kalendar, um es herunterzuladen und zu installieren.</string>
     <string name="settings_changelog">Neuigkeiten</string>
+    <string name="search">Suchen</string>
+    <string name="search_hint">Termine suchen</string>
+    <string name="search_none">Keine Termine gefunden</string>
+    <string name="search_prompt">Sucht in Titeln, Orten, Notizen und Gästen</string>
+    <string name="view_menu">Ansicht</string>
+    <string name="view_week">Wochenansicht</string>
+    <string name="view_day">Tagesansicht</string>
+    <string name="label_month">Monat</string>
+    <string name="label_week">Woche</string>
+    <string name="label_day">Tag</string>
+    <string name="label_agenda">Agenda</string>
+    <string name="week_short">KW%1$d</string>
+    <string name="settings_calendar">Kalender</string>
+    <string name="settings_first_day">Erster Wochentag</string>
+    <string name="settings_week_numbers">Kalenderwochen</string>
+    <string name="settings_week_numbers_hint">In der Monats- und Wochenansicht anzeigen</string>
+    <string name="quick_label">Schnelleingabe</string>
+    <string name="quick_hint">z. B. Zahnarzt Donnerstag 14 Uhr</string>
+    <string name="quick_apply">Formular ausfüllen</string>
+    <string name="quick_nothing">Kein Datum und keine Uhrzeit gefunden</string>
+    <string name="snooze">10 Min. später</string>
+    <string name="open">Öffnen</string>
+    <string name="shortcut_new">Neuer Termin</string>
+    <string name="shortcut_search">Suchen</string>
+    <string name="tile_new">Neuer Termin</string>
+    <string-array name="changelog_1_5_0">
+        <item>Neu: Termine nach Titel, Ort, Notizen oder Gast suchen</item>
+        <item>Neu: Wochen- und Tagesansicht, in der oberen Leiste wählbar</item>
+        <item>Neu: Schnelleingabe: „Zahnarzt Donnerstag 14 Uhr“ tippen, das Formular füllt sich selbst (Deutsch, Französisch, Englisch, Spanisch, Italienisch)</item>
+        <item>Neu: Schaltfläche „10 Min. später“ bei Erinnerungen</item>
+        <item>Neu: ersten Wochentag wählen und Kalenderwochen anzeigen</item>
+        <item>Neu: Kurzbefehle am App-Symbol und Schnelleinstellungs-Kachel für neue Termine</item>
+    </string-array>
     <string-array name="changelog_1_4_2">
         <item>Neu: Seite „Neuigkeiten“ in den Einstellungen mit den Änderungen jeder Version</item>
     </string-array>

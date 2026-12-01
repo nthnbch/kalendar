@@ -32,7 +32,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
@@ -78,6 +83,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ch.nthnbch.kalendar.R
 import ch.nthnbch.kalendar.data.Network
 import ch.nthnbch.kalendar.data.Repository
+import ch.nthnbch.kalendar.data.Settings
 import ch.nthnbch.kalendar.data.Snapshot
 import ch.nthnbch.kalendar.data.SyncOutcome
 import ch.nthnbch.kalendar.dav.ConflictException
@@ -91,8 +97,9 @@ import java.time.YearMonth
 import java.time.temporal.ChronoUnit
 
 /** What the editor was opened for: a new event on [date], or a change to [occurrence]. */
-data class EditorRequest(val date: LocalDate, val occurrence: Occurrence? = null, val scope: Scope = Scope.ALL)
+data class EditorRequest(val date: LocalDate, val occurrence: Occurrence? = null, val scope: Scope = Scope.ALL, val quick: Boolean = false)
 
+private val WEEK_GUTTER = 20.dp
 private const val PAGES = 2400
 private const val HOME_PAGE = PAGES / 2
 
@@ -112,7 +119,15 @@ fun HomeScreen(repository: Repository, link: Link?, onLinkHandled: () -> Unit) {
     var today by remember { mutableStateOf(LocalDate.now()) }
     var selectedEpochDay by rememberSaveable { mutableLongStateOf(LocalDate.now().toEpochDay()) }
     val selected = LocalDate.ofEpochDay(selectedEpochDay)
-    var agendaMode by rememberSaveable { mutableStateOf(false) }
+    var viewName by rememberSaveable { mutableStateOf(Settings.view(context).name) }
+    val view = Settings.View.valueOf(viewName)
+    fun setView(value: Settings.View) {
+        viewName = value.name
+        Settings.setView(context, value)
+    }
+    var searching by rememberSaveable { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var showViews by remember { mutableStateOf(false) }
     var showCalendars by rememberSaveable { mutableStateOf(false) }
     var showSettings by rememberSaveable { mutableStateOf(false) }
     var detail by remember { mutableStateOf<Occurrence?>(null) }
@@ -173,8 +188,9 @@ fun HomeScreen(repository: Repository, link: Link?, onLinkHandled: () -> Unit) {
             is Link.Day -> selectedEpochDay = target.date.toEpochDay()
             is Link.New -> {
                 selectedEpochDay = target.date.toEpochDay()
-                editor = EditorRequest(target.date)
+                editor = EditorRequest(target.date, quick = target.quick)
             }
+            Link.Search -> searching = true
             is Link.Event -> {
                 val day = java.time.Instant.ofEpochSecond(target.startEpochSecond).atZone(java.time.ZoneId.systemDefault()).toLocalDate()
                 selectedEpochDay = day.toEpochDay()
@@ -217,7 +233,9 @@ fun HomeScreen(repository: Repository, link: Link?, onLinkHandled: () -> Unit) {
         snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
             Column {
-                TopAppBar(
+                if (searching) {
+                    SearchBar(query, onQuery = { query = it }, onClose = { searching = false; query = "" })
+                } else TopAppBar(
                     navigationIcon = {
                         IconButton(onClick = { showCalendars = true }) { Icon(Icons.Filled.Menu, stringResource(R.string.calendars)) }
                     },
@@ -228,14 +246,30 @@ fun HomeScreen(repository: Repository, link: Link?, onLinkHandled: () -> Unit) {
                         )
                     },
                     actions = {
+                        IconButton(onClick = { searching = true }) {
+                            Icon(painterResource(R.drawable.ic_search), stringResource(R.string.search))
+                        }
                         IconButton(onClick = { selectedEpochDay = today.toEpochDay() }) {
                             Icon(painterResource(R.drawable.ic_today), stringResource(R.string.today))
                         }
-                        IconButton(onClick = { agendaMode = !agendaMode }) {
-                            Icon(
-                                painterResource(if (agendaMode) R.drawable.ic_month else R.drawable.ic_agenda),
-                                stringResource(if (agendaMode) R.string.view_month else R.string.view_agenda),
-                            )
+                        Box {
+                            IconButton(onClick = { showViews = true }) {
+                                Icon(
+                                    painterResource(if (view == Settings.View.AGENDA) R.drawable.ic_agenda else R.drawable.ic_month),
+                                    stringResource(R.string.view_menu),
+                                )
+                            }
+                            DropdownMenu(expanded = showViews, onDismissRequest = { showViews = false }) {
+                                for ((option, label) in listOf(
+                                    Settings.View.MONTH to R.string.label_month, Settings.View.WEEK to R.string.label_week,
+                                    Settings.View.DAY to R.string.label_day, Settings.View.AGENDA to R.string.label_agenda,
+                                )) {
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(label), fontWeight = if (option == view) FontWeight.Bold else FontWeight.Normal) },
+                                        onClick = { setView(option); showViews = false },
+                                    )
+                                }
+                            }
                         }
                     },
                 )
@@ -243,16 +277,19 @@ fun HomeScreen(repository: Repository, link: Link?, onLinkHandled: () -> Unit) {
             }
         },
         floatingActionButton = {
-            if (snapshot.calendars.any { !it.readOnly }) {
+            if (!searching && snapshot.calendars.any { !it.readOnly }) {
                 FloatingActionButton(onClick = { editor = EditorRequest(selected) }) { Icon(Icons.Filled.Add, stringResource(R.string.new_event)) }
             }
         },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
-            if (agendaMode) {
-                AgendaView(snapshot, today, selected, onSelect = { selectedEpochDay = it.toEpochDay() }, onOpen = { detail = it }, onSwipeEdit = { swipeEdit = it }, onSwipeDelete = { swipeDelete = it })
-            } else {
-                MonthView(snapshot, today, selected, onSelect = { selectedEpochDay = it.toEpochDay() }, onOpen = { detail = it }, onSwipeEdit = { swipeEdit = it }, onSwipeDelete = { swipeDelete = it })
+            val select = { date: LocalDate -> selectedEpochDay = date.toEpochDay() }
+            when {
+                searching -> SearchResults(snapshot, query, today, onOpen = { detail = it }, onSwipeEdit = { swipeEdit = it }, onSwipeDelete = { swipeDelete = it })
+                view == Settings.View.AGENDA -> AgendaView(snapshot, today, selected, onSelect = select, onOpen = { detail = it }, onSwipeEdit = { swipeEdit = it }, onSwipeDelete = { swipeDelete = it })
+                view == Settings.View.WEEK -> TimeGridView(snapshot, today, selected, 7, select, onOpen = { detail = it })
+                view == Settings.View.DAY -> TimeGridView(snapshot, today, selected, 1, select, onOpen = { detail = it })
+                else -> MonthView(snapshot, today, selected, onSelect = select, onOpen = { detail = it }, onSwipeEdit = { swipeEdit = it }, onSwipeDelete = { swipeDelete = it })
             }
         }
     }
@@ -315,15 +352,40 @@ fun HomeScreen(repository: Repository, link: Link?, onLinkHandled: () -> Unit) {
         )
     }
 
-    BackHandler(enabled = agendaMode) { agendaMode = false }
+    BackHandler(enabled = searching) { searching = false; query = "" }
+    BackHandler(enabled = !searching && view != Settings.View.MONTH) { setView(Settings.View.MONTH) }
 }
 
 @Composable
-private fun rememberOccurrences(snapshot: Snapshot, from: LocalDate, to: LocalDate): List<Occurrence>? {
+internal fun rememberOccurrences(snapshot: Snapshot, from: LocalDate, to: LocalDate): List<Occurrence>? {
     val result by produceState<List<Occurrence>?>(null, snapshot, from, to) {
         value = withContext(Dispatchers.Default) { snapshot.occurrences(from, to) }
     }
     return result
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SearchBar(query: String, onQuery: (String) -> Unit, onClose: () -> Unit) {
+    val focus = remember { androidx.compose.ui.focus.FocusRequester() }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    TopAppBar(
+        navigationIcon = { IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.cancel)) } },
+        title = {
+            androidx.compose.material3.TextField(
+                value = query, onValueChange = onQuery, singleLine = true, modifier = Modifier.fillMaxWidth().focusRequester(focus),
+                placeholder = { Text(stringResource(R.string.search_hint)) },
+                colors = androidx.compose.material3.TextFieldDefaults.colors(
+                    focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
+                    focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
+                ),
+                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
+            )
+        },
+        actions = {
+            if (query.isNotEmpty()) IconButton(onClick = { onQuery("") }) { Icon(Icons.Filled.Close, stringResource(R.string.cancel)) }
+        },
+    )
 }
 
 /* ------------------------------------------------------------------ Month */
@@ -349,6 +411,7 @@ private fun MonthView(snapshot: Snapshot, today: LocalDate, selected: LocalDate,
 
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp)) {
+            if (Settings.weekNumbers()) Spacer(Modifier.width(WEEK_GUTTER))
             for (weekday in Format.weekdays()) {
                 Text(
                     Format.weekdayShort(weekday),
@@ -378,6 +441,12 @@ private fun MonthGrid(snapshot: Snapshot, month: YearMonth, today: LocalDate, se
         Column(Modifier.fillMaxSize()) {
             for (week in 0 until weeks) {
                 Row(Modifier.fillMaxWidth().weight(1f)) {
+                    if (Settings.weekNumbers()) {
+                        Text(
+                            Format.weekNumber(start.plusDays(week * 7L)).toString(), Modifier.width(WEEK_GUTTER).padding(top = 8.dp),
+                            textAlign = TextAlign.Center, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     for (d in 0 until 7) {
                         val day = start.plusDays((week * 7 + d).toLong())
                         val ofDay = occurrences.filter { it.covers(day) }
@@ -520,7 +589,7 @@ fun EventRow(
 }
 
 @Composable
-private fun EventCard(snapshot: Snapshot, o: Occurrence, day: LocalDate, onOpen: (Occurrence) -> Unit, modifier: Modifier) {
+internal fun EventCard(snapshot: Snapshot, o: Occurrence, day: LocalDate, onOpen: (Occurrence) -> Unit, modifier: Modifier) {
     val context = LocalContext.current
     val color = snapshot.colorOf(o)
     Row(

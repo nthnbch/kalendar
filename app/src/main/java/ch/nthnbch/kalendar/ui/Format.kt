@@ -3,6 +3,7 @@ package ch.nthnbch.kalendar.ui
 import android.content.Context
 import android.text.format.DateFormat
 import ch.nthnbch.kalendar.R
+import ch.nthnbch.kalendar.data.Settings
 import ch.nthnbch.kalendar.ical.Occurrence
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -11,7 +12,6 @@ import java.time.YearMonth
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
-import java.time.temporal.WeekFields
 import java.util.Locale
 
 /** Date and time wording shared by the screens, the widgets and the notifications. */
@@ -82,14 +82,24 @@ object Format {
 
     /** The seven days in the order the user's region starts its week. */
     fun weekdays(): List<DayOfWeek> {
-        val first = WeekFields.of(locale()).firstDayOfWeek
+        val first = Settings.firstDayOfWeek()
         return (0L..6L).map { first.plus(it) }
+    }
+
+    /** Start of the week containing [date], following the first-day setting. */
+    fun weekStart(date: LocalDate): LocalDate =
+        date.minusDays(((date.dayOfWeek.value - Settings.firstDayOfWeek().value + 7) % 7).toLong())
+
+    /** ISO week number, or the one of the week's Thursday when weeks start on another day (close enough for display). */
+    fun weekNumber(weekStart: LocalDate): Int {
+        // The week belongs to the year holding most of its days: use the middle day.
+        return weekStart.plusDays(3).get(java.time.temporal.IsoFields.WEEK_OF_WEEK_BASED_YEAR)
     }
 
     /** First cell of a month grid: the start of the week containing the 1st. */
     fun gridStart(month: YearMonth): LocalDate {
         val first = month.atDay(1)
-        val shift = (first.dayOfWeek.value - WeekFields.of(locale()).firstDayOfWeek.value + 7) % 7
+        val shift = (first.dayOfWeek.value - Settings.firstDayOfWeek().value + 7) % 7
         return first.minusDays(shift.toLong())
     }
 

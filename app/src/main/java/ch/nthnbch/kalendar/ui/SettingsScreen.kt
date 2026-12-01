@@ -64,6 +64,8 @@ fun SettingsScreen(onClose: () -> Unit) {
     var lock by remember { mutableStateOf(Settings.appLock(context)) }
     var lockUnavailable by remember { mutableStateOf(false) }
     var replies by remember { mutableStateOf(Settings.notifyReplies(context)) }
+    var firstDay by remember { mutableStateOf(Settings.firstDayChoice()) }
+    var weekNumbers by remember { mutableStateOf(Settings.weekNumbers()) }
     var autoUpdate by remember { mutableStateOf(Settings.updateCheck(context)) }
 
     Scaffold(
@@ -91,6 +93,21 @@ fun SettingsScreen(onClose: () -> Unit) {
             ) {
                 theme = it
                 Settings.setTheme(context, it)
+            }
+
+            HorizontalDivider(Modifier.padding(vertical = 8.dp))
+            Section(R.string.settings_calendar)
+            Choice(
+                stringResource(R.string.settings_first_day),
+                if (firstDay == 0) stringResource(R.string.settings_system) else dayName(firstDay),
+                listOf(0, 1, 6, 7).map { it to (if (it == 0) stringResource(R.string.settings_system) else dayName(it)) },
+            ) {
+                firstDay = it
+                Settings.setFirstDay(context, it)
+            }
+            Toggle(stringResource(R.string.settings_week_numbers), stringResource(R.string.settings_week_numbers_hint), weekNumbers) {
+                weekNumbers = it
+                Settings.setWeekNumbers(context, it)
             }
 
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
@@ -279,3 +296,7 @@ private fun <T> Choice(title: String, value: String, options: List<Pair<T, Strin
         }
     }
 }
+
+private fun dayName(isoDay: Int): String =
+    java.time.DayOfWeek.of(isoDay).getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.getDefault())
+        .replaceFirstChar { it.titlecase(java.util.Locale.getDefault()) }

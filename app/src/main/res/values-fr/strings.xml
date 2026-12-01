@@ -154,6 +154,39 @@
     <string name="update_error">GitHub est inaccessible</string>
     <string name="update_notice">Ouvre Kalendar pour la télécharger et l\'installer.</string>
     <string name="settings_changelog">Nouveautés</string>
+    <string name="search">Rechercher</string>
+    <string name="search_hint">Rechercher un événement</string>
+    <string name="search_none">Aucun événement trouvé</string>
+    <string name="search_prompt">Cherche dans les titres, lieux, notes et invités</string>
+    <string name="view_menu">Affichage</string>
+    <string name="view_week">Vue semaine</string>
+    <string name="view_day">Vue jour</string>
+    <string name="label_month">Mois</string>
+    <string name="label_week">Semaine</string>
+    <string name="label_day">Jour</string>
+    <string name="label_agenda">Agenda</string>
+    <string name="week_short">S%1$d</string>
+    <string name="settings_calendar">Calendrier</string>
+    <string name="settings_first_day">Premier jour de la semaine</string>
+    <string name="settings_week_numbers">Numéros de semaine</string>
+    <string name="settings_week_numbers_hint">Affichés dans les vues mois et semaine</string>
+    <string name="quick_label">Saisie rapide</string>
+    <string name="quick_hint">ex. Dentiste jeudi 14h</string>
+    <string name="quick_apply">Remplir le formulaire</string>
+    <string name="quick_nothing">Aucune date ni heure trouvée</string>
+    <string name="snooze">Reporter de 10 min</string>
+    <string name="open">Ouvrir</string>
+    <string name="shortcut_new">Nouvel événement</string>
+    <string name="shortcut_search">Rechercher</string>
+    <string name="tile_new">Nouvel événement</string>
+    <string-array name="changelog_1_5_0">
+        <item>Nouveau : recherche d’événements par titre, lieu, notes ou invité</item>
+        <item>Nouveau : vues semaine et jour, au choix dans la barre du haut</item>
+        <item>Nouveau : saisie rapide : écris « Dentiste jeudi 14h » et le formulaire se remplit (français, anglais, allemand, espagnol, italien)</item>
+        <item>Nouveau : bouton « Reporter de 10 min » sur les rappels</item>
+        <item>Nouveau : choix du premier jour de la semaine et numéros de semaine</item>
+        <item>Nouveau : raccourcis sur l’icône de l’app et tuile des réglages rapides pour ajouter un événement</item>
+    </string-array>
     <string-array name="changelog_1_4_2">
         <item>Nouveau : page « Nouveautés » dans les réglages, avec les changements de chaque version</item>
     </string-array>

@@ -158,6 +158,39 @@
     <string name="update_error">GitHub non raggiungibile</string>
     <string name="update_notice">Apri Kalendar per scaricarla e installarla.</string>
     <string name="settings_changelog">Novità</string>
+    <string name="search">Cerca</string>
+    <string name="search_hint">Cerca eventi</string>
+    <string name="search_none">Nessun evento trovato</string>
+    <string name="search_prompt">Cerca in titoli, luoghi, note e invitati</string>
+    <string name="view_menu">Vista</string>
+    <string name="view_week">Vista settimana</string>
+    <string name="view_day">Vista giorno</string>
+    <string name="label_month">Mese</string>
+    <string name="label_week">Settimana</string>
+    <string name="label_day">Giorno</string>
+    <string name="label_agenda">Agenda</string>
+    <string name="week_short">S%1$d</string>
+    <string name="settings_calendar">Calendario</string>
+    <string name="settings_first_day">Primo giorno della settimana</string>
+    <string name="settings_week_numbers">Numeri di settimana</string>
+    <string name="settings_week_numbers_hint">Mostrati nelle viste mese e settimana</string>
+    <string name="quick_label">Inserimento rapido</string>
+    <string name="quick_hint">es. Dentista giovedì 14:00</string>
+    <string name="quick_apply">Compila il modulo</string>
+    <string name="quick_nothing">Nessuna data né ora trovata</string>
+    <string name="snooze">Posticipa di 10 min</string>
+    <string name="open">Apri</string>
+    <string name="shortcut_new">Nuovo evento</string>
+    <string name="shortcut_search">Cerca</string>
+    <string name="tile_new">Nuovo evento</string>
+    <string-array name="changelog_1_5_0">
+        <item>Novità: cerca gli eventi per titolo, luogo, note o invitato</item>
+        <item>Novità: viste settimana e giorno, dalla barra in alto</item>
+        <item>Novità: inserimento rapido: scrivi «Dentista giovedì 14:00» e il modulo si compila da solo (francese, inglese, tedesco, spagnolo, italiano)</item>
+        <item>Novità: pulsante «Posticipa di 10 min» sui promemoria</item>
+        <item>Novità: scegli il primo giorno della settimana e mostra i numeri di settimana</item>
+        <item>Novità: scorciatoie sull’icona dell’app e riquadro nelle impostazioni rapide per aggiungere un evento</item>
+    </string-array>
     <string-array name="changelog_1_4_2">
         <item>Novità: pagina «Novità» nelle impostazioni, con le modifiche di ogni versione</item>
     </string-array>

@@ -10,7 +10,8 @@ import java.time.LocalDate
 sealed interface Link {
     data class Day(val date: LocalDate) : Link
     data class Event(val href: String, val startEpochSecond: Long) : Link
-    data class New(val date: LocalDate) : Link
+    data class New(val date: LocalDate, val quick: Boolean = false) : Link
+    data object Search : Link
 }
 
 /**
@@ -34,6 +35,11 @@ object Links {
 
     fun new(context: Context, date: LocalDate): Intent = intent(context, "kalendar://new/${date.toEpochDay()}")
 
+    /** A new event, with the focus on the quick-add field. The date is today, whenever the link is followed. */
+    fun newQuick(context: Context): Intent = intent(context, "kalendar://new/today?quick=1")
+
+    fun search(context: Context): Intent = intent(context, "kalendar://search")
+
     private fun intent(context: Context, uri: String): Intent =
         Intent(Intent.ACTION_VIEW, Uri.parse(uri), context, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
@@ -43,7 +49,11 @@ object Links {
         return runCatching {
             when (uri.authority) {
                 "day" -> Link.Day(LocalDate.ofEpochDay(uri.lastPathSegment!!.toLong()))
-                "new" -> Link.New(LocalDate.ofEpochDay(uri.lastPathSegment!!.toLong()))
+                "new" -> Link.New(
+                    uri.lastPathSegment!!.let { if (it == "today") LocalDate.now() else LocalDate.ofEpochDay(it.toLong()) },
+                    quick = uri.getQueryParameter("quick") == "1",
+                )
+                "search" -> Link.Search
                 "event" -> Link.Event(uri.getQueryParameter("href")!!, uri.getQueryParameter("start")!!.toLong())
                 else -> null
             }

@@ -35,7 +35,11 @@ object Alarms {
 
     const val ACTION_TICK = "ch.nthnbch.kalendar.TICK"
     const val ACTION_REMINDER = "ch.nthnbch.kalendar.REMINDER"
+    const val ACTION_SNOOZE = "ch.nthnbch.kalendar.SNOOZE"
     const val CHANNEL = "reminders"
+    private const val SNOOZE_MINUTES = 10L
+    private const val EXTRA_HREF = "href"
+    private const val EXTRA_START = "start"
 
     private data class Reminder(val at: Instant, val occurrence: Occurrence)
 
@@ -65,7 +69,7 @@ object Alarms {
         // RTC without wake-up: nobody is looking at the home screen while the device sleeps.
         alarms.set(AlarmManager.RTC, boundary.toEpochMilli() + 500, pending(context, ACTION_TICK))
 
-        val next = reminders(snapshot, zone).filter { it.at.isAfter(now) }.minByOrNull { it.at }
+        val next = reminders(context, snapshot, zone).filter { it.at.isAfter(now) }.minByOrNull { it.at }
         val reminder = pending(context, ACTION_REMINDER)
         if (next == null) {
             alarms.cancel(reminder)
@@ -92,7 +96,7 @@ object Alarms {
 
         val manager = context.getSystemService(NotificationManager::class.java)
         val zone = ZoneId.systemDefault()
-        reminders(snapshot, zone)
+        reminders(context, snapshot, zone)
             .filter { it.at.toEpochMilli() in (last + 1)..now.toEpochMilli() && it.occurrence.endInstant.isAfter(now) }
             .distinctBy { it.occurrence.href to it.occurrence.startInstant }
             .forEach { reminder ->
@@ -112,17 +116,62 @@ object Alarms {
                     .setShowWhen(true)
                     .setAutoCancel(true)
                     .setContentIntent(open)
+                    .addAction(0, context.getString(R.string.snooze), snoozeIntent(context, o))
+                    .addAction(0, context.getString(R.string.open), open)
                     .build()
                 manager.notify((o.href + o.startInstant.epochSecond).hashCode(), notification)
             }
     }
 
-    private fun reminders(snapshot: Snapshot, zone: ZoneId): List<Reminder> {
+    private fun reminders(context: Context, snapshot: Snapshot, zone: ZoneId): List<Reminder> {
         val today = LocalDate.now(zone)
         // Reminders can be set days ahead: look far enough for a "1 week before".
-        return snapshot.occurrences(today.minusDays(1), today.plusDays(29), zone).flatMap { o ->
+        val occurrences = snapshot.occurrences(today.minusDays(1), today.plusDays(29), zone)
+        val planned = occurrences.flatMap { o ->
             o.event.alarms.map { minutes -> Reminder(o.startInstant.minus(minutes.toLong(), ChronoUnit.MINUTES), o) }
         }
+        // A snoozed reminder is the same occurrence coming back at a later time.
+        val snoozed = snoozes(context).mapNotNull { (key, at) ->
+            val (href, start) = key
+            occurrences.firstOrNull { it.href == href && it.startInstant.epochSecond == start }?.let { Reminder(at, it) }
+        }
+        return planned + snoozed
+    }
+
+    /** Snoozed reminders: (occurrence href, start second) to the moment they come back. Kept across reboots. */
+    private fun snoozes(context: Context): Map<Pair<String, Long>, Instant> {
+        val now = Instant.now()
+        return context.getSharedPreferences("alarms", Context.MODE_PRIVATE).getStringSet("snoozes", emptySet()).orEmpty()
+            .mapNotNull { entry ->
+                val parts = entry.split('|')
+                if (parts.size != 3) null else (parts[0] to parts[1].toLong()) to Instant.ofEpochMilli(parts[2].toLong())
+            }
+            .filter { it.second.isAfter(now.minus(6, ChronoUnit.HOURS)) }
+            .toMap()
+    }
+
+    /** The "Snooze" button: hides the notification and brings it back in [SNOOZE_MINUTES] minutes. */
+    fun snooze(context: Context, href: String, startEpochSecond: Long) {
+        val prefs = context.getSharedPreferences("alarms", Context.MODE_PRIVATE)
+        val at = Instant.now().plus(SNOOZE_MINUTES, ChronoUnit.MINUTES).toEpochMilli()
+        val entries = prefs.getStringSet("snoozes", emptySet()).orEmpty()
+            .filterNot { it.startsWith("$href|$startEpochSecond|") }.toMutableSet()
+        entries += "$href|$startEpochSecond|$at"
+        prefs.edit().putStringSet("snoozes", entries).apply()
+        context.getSystemService(NotificationManager::class.java).cancel((href + startEpochSecond).hashCode())
+    }
+
+    private fun snoozeIntent(context: Context, o: Occurrence): PendingIntent = PendingIntent.getBroadcast(
+        context, 0,
+        Intent(context, TickReceiver::class.java).setAction(ACTION_SNOOZE)
+            .setData(android.net.Uri.parse("kalendar://snooze/${(o.href + o.startInstant.epochSecond).hashCode()}"))
+            .putExtra(EXTRA_HREF, o.href).putExtra(EXTRA_START, o.startInstant.epochSecond),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
+
+    fun handleSnooze(context: Context, intent: Intent) {
+        val href = intent.getStringExtra(EXTRA_HREF) ?: return
+        snooze(context, href, intent.getLongExtra(EXTRA_START, 0))
     }
 
     private fun pending(context: Context, action: String): PendingIntent = PendingIntent.getBroadcast(
@@ -140,6 +189,7 @@ class TickReceiver : BroadcastReceiver() {
         scope.launch {
             try {
                 val snapshot = Repository.get(app).ensureLoaded()
+                if (intent.action == Alarms.ACTION_SNOOZE) Alarms.handleSnooze(app, intent)
                 Alarms.fireDue(app, snapshot)
                 Alarms.reschedule(app, snapshot)
                 Widgets.refresh(app)

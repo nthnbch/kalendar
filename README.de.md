@@ -55,7 +55,10 @@ Die Widgets folgen dem System-Design. Die Daten in den Screenshots sind erfunden
 
 ## Funktionen
 
-- **Ansichten**: Monat und Agenda, mehrere Kalender mit ihren Farben, jeden Kalender ein- oder ausblendbar.
+- **Ansichten**: Monat, Woche, Tag und Agenda (Menü oben rechts), mehrere Kalender mit ihren Farben, jeden Kalender ein- oder ausblendbar.
+- **Suche**: nach Titel, Ort, Notizen oder Gast, ohne Rücksicht auf Akzente.
+- **Schnelleingabe**: «Zahnarzt Donnerstag 14 Uhr bei Dr. Martin» tippen, das Formular füllt sich selbst (Deutsch, Französisch, Englisch, Spanisch, Italienisch). Auch über das App-Symbol (lange drücken) und eine Schnelleinstellungs-Kachel.
+- **Wochen**: Kalenderwochen und erster Wochentag in den Einstellungen wählbar.
 - **Gesten**: Termin nach rechts wischen zum Bearbeiten, nach links zum Löschen.
 - **Termine**: erstellen, bearbeiten, löschen; ganztägig, Zeitzonen, Ort, Notizen, Erinnerungen.
 - **Serientermine**: *dieses Vorkommen*, *dieses und die folgenden* oder *die ganze Serie* bearbeiten oder löschen.
