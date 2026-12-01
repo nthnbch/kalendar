@@ -153,4 +153,48 @@
     <string name="update_downloading">Wird heruntergeladen…</string>
     <string name="update_error">GitHub nicht erreichbar</string>
     <string name="update_notice">Öffne Kalendar, um es herunterzuladen und zu installieren.</string>
+    <string name="settings_changelog">Neuigkeiten</string>
+    <string-array name="changelog_1_4_2">
+        <item>Neu: Seite „Neuigkeiten“ in den Einstellungen mit den Änderungen jeder Version</item>
+    </string-array>
+    <string-array name="changelog_1_4_1">
+        <item>Neue Sprache: Italienisch</item>
+        <item>Auswahl „diese / folgende / ganze Serie“ neu gestaltet, beim Bearbeiten und Löschen</item>
+        <item>Schönere Formulare für neue und bestehende Termine</item>
+        <item>Einstellungen: Link zur Infomaniak-Seite zum Einrichten der Synchronisierung</item>
+    </string-array>
+    <string-array name="changelog_1_4_0">
+        <item>Gesten: Termin nach rechts wischen zum Bearbeiten, nach links zum Löschen (Tagesliste und Agenda-Ansicht)</item>
+    </string-array>
+    <string-array name="changelog_1_3_0">
+        <item>Einstellungen: Suche nach Updates auf GitHub, mit direktem Download und Installation</item>
+        <item>Tägliche Benachrichtigung (abschaltbar), wenn eine neue Version erscheint</item>
+    </string-array>
+    <string-array name="changelog_1_2_1">
+        <item>Monats-Widget: Die Pfeile funktionieren wieder flüssig</item>
+        <item>Monats-Widget: Raster als ein einziges Bild gezeichnet, schneller, 4 Termine pro Tag</item>
+    </string-array>
+    <string-array name="changelog_1_2_0">
+        <item>Gäste: Bereits eingeladene Adressen werden beim nächsten Mal vorgeschlagen</item>
+        <item>Monats-Widget: schnellere Navigation zwischen den Monaten</item>
+    </string-array>
+    <string-array name="changelog_1_1_1">
+        <item>Einstellungen: direkter Link zur neuesten Version, um die APK leichter herunterzuladen</item>
+    </string-array>
+    <string-array name="changelog_1_1_0">
+        <item>Sprachen: Französisch, Englisch, Deutsch, Spanisch (standardmässig die Systemsprache, oder Wahl in den Einstellungen)</item>
+        <item>Einstellungen: Sprache, helles / dunkles / System-Design, Benachrichtigungen, Sperre, Link zum Quellcode</item>
+        <item>App-Sperre per Fingerabdruck, Gesicht, PIN, Muster oder Bildschirmpasswort</item>
+        <item>Benachrichtigung, wenn ein Gast auf eine Einladung antwortet (bei der Synchronisierung erkannt, jetzt alle 15 Minuten)</item>
+        <item>Neuer Termin: standardmässig 1 Std. ab 06:00; Standard-Erinnerung 1 Stunde vorher</item>
+    </string-array>
+    <string-array name="changelog_1_0_0">
+        <item>Erste Version von Kalendar, einem inoffiziellen Android-Kalender für Infomaniak (CalDAV)</item>
+        <item>Monats- und Agenda-Ansicht, mehrere Kalender</item>
+        <item>Termine erstellen, bearbeiten und löschen, Erinnerungen</item>
+        <item>Serientermine: dieser Termin, dieser und folgende, oder die ganze Serie</item>
+        <item>Einladungen: Antworten (Ja / Vielleicht / Nein) und Gäste per E-Mail</item>
+        <item>Agenda- und Monats-Widgets (Terminnamen in jedem Feld)</item>
+        <item>Offline-Modus</item>
+    </string-array>
 </resources>

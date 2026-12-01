@@ -52,6 +52,11 @@ private val LANGUAGE_NAMES = mapOf("en" to "English", "fr" to "Français", "de" 
 @Composable
 fun SettingsScreen(onClose: () -> Unit) {
     val context = LocalContext.current
+    var showChangelog by remember { mutableStateOf(false) }
+    if (showChangelog) {
+        ChangelogScreen(onClose = { showChangelog = false })
+        return
+    }
     BackHandler(onBack = onClose)
 
     var theme by remember { mutableStateOf(Settings.theme(context)) }
@@ -136,6 +141,11 @@ fun SettingsScreen(onClose: () -> Unit) {
                 Text(stringResource(R.string.settings_version), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                 Text(BuildConfig.VERSION_NAME, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            Text(
+                stringResource(R.string.settings_changelog),
+                Modifier.fillMaxWidth().clickable { showChangelog = true }.padding(horizontal = 24.dp, vertical = 14.dp),
+                style = MaterialTheme.typography.bodyLarge,
+            )
             LinkRow(stringResource(R.string.settings_latest), Settings.LATEST_RELEASE_URL)
             LinkRow(stringResource(R.string.settings_source), Settings.REPO_URL)
 

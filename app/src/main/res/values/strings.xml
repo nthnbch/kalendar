@@ -154,4 +154,48 @@
     <string name="update_downloading">Downloading…</string>
     <string name="update_error">Could not reach GitHub</string>
     <string name="update_notice">Open Kalendar to download and install it.</string>
+    <string name="settings_changelog">What\'s new</string>
+    <string-array name="changelog_1_4_2">
+        <item>New: “What\'s new” page in settings, listing the changes of each version</item>
+    </string-array>
+    <string-array name="changelog_1_4_1">
+        <item>New language: Italian</item>
+        <item>Redesigned “this / following / whole series” choice, for editing and deleting</item>
+        <item>Nicer new-event and edit forms</item>
+        <item>Settings: link to Infomaniak\'s page for setting up sync</item>
+    </string-array>
+    <string-array name="changelog_1_4_0">
+        <item>Gestures: swipe an event right to edit it, left to delete it (day list and agenda view)</item>
+    </string-array>
+    <string-array name="changelog_1_3_0">
+        <item>Settings: check GitHub for updates, with direct download and install</item>
+        <item>Daily notification (can be turned off) when a new version is published</item>
+    </string-array>
+    <string-array name="changelog_1_2_1">
+        <item>Month widget: the arrows work smoothly again</item>
+        <item>Month widget: grid drawn as a single image, faster, 4 events per day</item>
+    </string-array>
+    <string-array name="changelog_1_2_0">
+        <item>Guests: previously invited addresses are suggested next time</item>
+        <item>Month widget: faster navigation between months</item>
+    </string-array>
+    <string-array name="changelog_1_1_1">
+        <item>Settings: direct link to the latest release, to download the APK more easily</item>
+    </string-array>
+    <string-array name="changelog_1_1_0">
+        <item>Languages: French, English, German, Spanish (system language by default, or a choice in settings)</item>
+        <item>Settings: language, light / dark / system theme, notifications, lock, link to the source code</item>
+        <item>App lock with fingerprint, face, PIN, pattern or screen password</item>
+        <item>Notification when a guest replies to an invitation (checked on sync, now every 15 minutes)</item>
+        <item>New event: 1 h at 06:00 by default; default reminder 1 hour before</item>
+    </string-array>
+    <string-array name="changelog_1_0_0">
+        <item>First version of Kalendar, an unofficial Android calendar for Infomaniak (CalDAV)</item>
+        <item>Month and agenda views, several calendars</item>
+        <item>Create, edit and delete events, reminders</item>
+        <item>Recurring series: this occurrence, this and following, or the whole series</item>
+        <item>Invitations: replies (yes / maybe / no) and guests by e-mail</item>
+        <item>Agenda and month widgets (event names in each cell)</item>
+        <item>Offline mode</item>
+    </string-array>
 </resources>

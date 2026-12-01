@@ -157,4 +157,48 @@
     <string name="update_downloading">Download in corso…</string>
     <string name="update_error">GitHub non raggiungibile</string>
     <string name="update_notice">Apri Kalendar per scaricarla e installarla.</string>
+    <string name="settings_changelog">Novità</string>
+    <string-array name="changelog_1_4_2">
+        <item>Novità: pagina «Novità» nelle impostazioni, con le modifiche di ogni versione</item>
+    </string-array>
+    <string-array name="changelog_1_4_1">
+        <item>Nuova lingua: italiano</item>
+        <item>Scelta «questa ripetizione / le successive / tutta la serie» ridisegnata, per modificare ed eliminare</item>
+        <item>Moduli di nuovo evento e di modifica più curati</item>
+        <item>Impostazioni: link alla pagina di Infomaniak per configurare la sincronizzazione</item>
+    </string-array>
+    <string-array name="changelog_1_4_0">
+        <item>Gesti: scorri un evento verso destra per modificarlo, verso sinistra per eliminarlo (elenco del giorno e vista agenda)</item>
+    </string-array>
+    <string-array name="changelog_1_3_0">
+        <item>Impostazioni: ricerca di aggiornamenti su GitHub, con download e installazione diretti</item>
+        <item>Notifica giornaliera (disattivabile) quando viene pubblicata una nuova versione</item>
+    </string-array>
+    <string-array name="changelog_1_2_1">
+        <item>Widget mese: le frecce tornano a funzionare in modo fluido</item>
+        <item>Widget mese: griglia disegnata come una sola immagine, più veloce, 4 eventi al giorno</item>
+    </string-array>
+    <string-array name="changelog_1_2_0">
+        <item>Invitati: gli indirizzi già invitati vengono suggeriti la volta successiva</item>
+        <item>Widget mese: navigazione tra i mesi più veloce</item>
+    </string-array>
+    <string-array name="changelog_1_1_1">
+        <item>Impostazioni: link diretto all\'ultima versione, per scaricare l\'APK più facilmente</item>
+    </string-array>
+    <string-array name="changelog_1_1_0">
+        <item>Lingue: francese, inglese, tedesco, spagnolo (lingua di sistema per impostazione predefinita, o scelta nelle impostazioni)</item>
+        <item>Impostazioni: lingua, tema chiaro / scuro / di sistema, notifiche, blocco, link al codice sorgente</item>
+        <item>Blocco dell\'app con impronta, volto, PIN, sequenza o password dello schermo</item>
+        <item>Notifica quando un invitato risponde a un invito (rilevata alla sincronizzazione, ora ogni 15 minuti)</item>
+        <item>Nuovo evento: 1 h alle 06:00 per impostazione predefinita; promemoria predefinito 1 ora prima</item>
+    </string-array>
+    <string-array name="changelog_1_0_0">
+        <item>Prima versione di Kalendar, un calendario Android non ufficiale per Infomaniak (CalDAV)</item>
+        <item>Viste mese e agenda, più calendari</item>
+        <item>Creazione, modifica ed eliminazione di eventi, promemoria</item>
+        <item>Serie ricorrenti: questa ripetizione, questa e le successive, o tutta la serie</item>
+        <item>Inviti: risposte (sì / forse / no) e invitati via e-mail</item>
+        <item>Widget agenda e mese (nomi degli eventi in ogni casella)</item>
+        <item>Modalità offline</item>
+    </string-array>
 </resources>
