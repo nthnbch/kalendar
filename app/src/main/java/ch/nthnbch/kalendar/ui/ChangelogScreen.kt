@@ -39,7 +39,7 @@ private class Release(val version: String, val date: LocalDate, val notes: Int)
 
 /** Newest first. The notes are string arrays, so each language carries its own text. */
 private val RELEASES = listOf(
-    Release("1.5.1", LocalDate.of(2026, 12, 28), R.array.changelog_1_5_1),
+    Release("1.5.2", LocalDate.of(2026, 12, 28), R.array.changelog_1_5_2),
     Release("1.5.0", LocalDate.of(2026, 12, 1), R.array.changelog_1_5_0),
     Release("1.4.2", LocalDate.of(2026, 12, 1), R.array.changelog_1_4_2),
     Release("1.4.1", LocalDate.of(2026, 12, 1), R.array.changelog_1_4_1),

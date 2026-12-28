@@ -179,7 +179,7 @@
     <string name="shortcut_new">Nouvel événement</string>
     <string name="shortcut_search">Rechercher</string>
     <string name="tile_new">Nouvel événement</string>
-    <string-array name="changelog_1_5_1">
+    <string-array name="changelog_1_5_2">
         <item>Nouvelle icône : le K est fissuré, comme toutes les lettres de la police DominiumFraktur</item>
     </string-array>
     <string-array name="changelog_1_5_0">

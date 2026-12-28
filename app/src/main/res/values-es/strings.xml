@@ -183,7 +183,7 @@
     <string name="shortcut_new">Nuevo evento</string>
     <string name="shortcut_search">Buscar</string>
     <string name="tile_new">Nuevo evento</string>
-    <string-array name="changelog_1_5_1">
+    <string-array name="changelog_1_5_2">
         <item>Nuevo icono: la K tiene una grieta, como cada letra de la tipografía DominiumFraktur</item>
     </string-array>
     <string-array name="changelog_1_5_0">

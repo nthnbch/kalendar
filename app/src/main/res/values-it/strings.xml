@@ -183,7 +183,7 @@
     <string name="shortcut_new">Nuovo evento</string>
     <string name="shortcut_search">Cerca</string>
     <string name="tile_new">Nuovo evento</string>
-    <string-array name="changelog_1_5_1">
+    <string-array name="changelog_1_5_2">
         <item>Nuova icona: la K ha una crepa, come ogni lettera del carattere DominiumFraktur</item>
     </string-array>
     <string-array name="changelog_1_5_0">
