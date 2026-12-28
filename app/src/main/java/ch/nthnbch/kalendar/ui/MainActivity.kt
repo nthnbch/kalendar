@@ -41,7 +41,7 @@ class MainActivity : AppCompatActivity() {
         }
         val repository = Repository.get(this)
         setContent {
-            KalendarTheme {
+            KalendiumTheme {
                 val account by repository.account.collectAsStateWithLifecycle()
                 when {
                     account == null -> LoginScreen(repository, redirect, onRedirectHandled = { redirect = null })
@@ -74,7 +74,7 @@ class MainActivity : AppCompatActivity() {
 }
 
 @Composable
-fun KalendarTheme(content: @Composable () -> Unit) {
+fun KalendiumTheme(content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
     val context = LocalContext.current
     val scheme = when {

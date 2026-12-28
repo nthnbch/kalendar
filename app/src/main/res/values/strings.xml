@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Kalendar</string>
+    <string name="app_name" translatable="false">Kalendium</string>
     <string name="widget_agenda_name">Agenda</string>
     <string name="widget_month_name">Month</string>
     <string name="widget_agenda_description">Your upcoming events, day by day</string>
@@ -97,7 +97,7 @@
         <item quantity="other">%d weeks before</item>
     </plurals>
     <string name="login_with_infomaniak">Sign in with Infomaniak</string>
-    <string name="login_with_infomaniak_hint">You sign in on Infomaniak’s own page, like in the Mail app. Kalendar never sees your password.</string>
+    <string name="login_with_infomaniak_hint">You sign in on Infomaniak’s own page, like in the Mail app. Kalendium never sees your password.</string>
     <string name="login_manual">Manual entry (CalDAV)</string>
     <string name="login_manual_hint">Enter the username and password from the Infomaniak sync assistant: a username like AB12345 (not your email) and an application password, or your account password if you do not use two-factor authentication.</string>
     <string name="login_cancelled">Sign-in cancelled or refused by Infomaniak.</string>
@@ -129,15 +129,15 @@
     <string name="settings_replies_hint">Get a notification when a guest answers your invitation. Checked at every synchronisation, about every 15 minutes.</string>
     <string name="settings_security">Security</string>
     <string name="settings_lock">Lock the app</string>
-    <string name="settings_lock_hint">Ask for your fingerprint, face, PIN, pattern or password to open Kalendar. The widgets stay visible on the home screen.</string>
+    <string name="settings_lock_hint">Ask for your fingerprint, face, PIN, pattern or password to open Kalendium. The widgets stay visible on the home screen.</string>
     <string name="settings_lock_unavailable">Set up a screen lock (fingerprint, PIN, pattern or password) in the system settings first.</string>
     <string name="settings_about">About</string>
     <string name="settings_version">Version</string>
     <string name="settings_latest">Download the latest version</string>
     <string name="settings_source">Source code on GitHub</string>
     <string name="settings_sync_setup">Sync setup</string>
-    <string name="lock_title">Unlock Kalendar</string>
-    <string name="lock_text">Kalendar is locked.</string>
+    <string name="lock_title">Unlock Kalendium</string>
+    <string name="lock_text">Kalendium is locked.</string>
     <string name="lock_unlock">Unlock</string>
     <string name="channel_replies">Replies to invitations</string>
     <string name="reply_notice_accepted">%1$s accepted</string>
@@ -153,7 +153,7 @@
     <string name="update_install">Download and install</string>
     <string name="update_downloading">Downloading…</string>
     <string name="update_error">Could not reach GitHub</string>
-    <string name="update_notice">Open Kalendar to download and install it.</string>
+    <string name="update_notice">Open Kalendium to download and install it.</string>
     <string name="settings_changelog">What\'s new</string>
     <string name="search">Search</string>
     <string name="search_hint">Search events</string>
@@ -180,6 +180,9 @@
     <string name="shortcut_new">New event</string>
     <string name="shortcut_search">Search</string>
     <string name="tile_new">New event</string>
+    <string-array name="changelog_1_6_0">
+        <item>Kalendar is now called Kalendium. Your accounts and settings are kept.</item>
+    </string-array>
     <string-array name="changelog_1_5_2">
         <item>New app icon: the K has a crack, like every letter of the DominiumFraktur typeface</item>
     </string-array>
@@ -226,7 +229,7 @@
         <item>New event: 1 h at 06:00 by default; default reminder 1 hour before</item>
     </string-array>
     <string-array name="changelog_1_0_0">
-        <item>First version of Kalendar, an unofficial Android calendar for Infomaniak (CalDAV)</item>
+        <item>First version of Kalendium, an unofficial Android calendar for Infomaniak (CalDAV)</item>
         <item>Month and agenda views, several calendars</item>
         <item>Create, edit and delete events, reminders</item>
         <item>Recurring series: this occurrence, this and following, or the whole series</item>

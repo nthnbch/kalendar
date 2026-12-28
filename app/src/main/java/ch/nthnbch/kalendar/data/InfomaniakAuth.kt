@@ -95,7 +95,7 @@ object InfomaniakAuth {
         val profile = call(Request.Builder().url("$API/profile").header("Authorization", "Bearer $token").get().build())
         val login = profile.optJSONObject("data")?.optString("login").orEmpty().ifBlank { throw IOException("No login in profile") }
 
-        val body = JSONObject().put("name", "Kalendar").toString().toRequestBody("application/json".toMediaType())
+        val body = JSONObject().put("name", "Kalendium").toString().toRequestBody("application/json".toMediaType())
         val created = call(
             Request.Builder().url("$API/profile/applications/passwords").header("Authorization", "Bearer $token").post(body).build(),
         )

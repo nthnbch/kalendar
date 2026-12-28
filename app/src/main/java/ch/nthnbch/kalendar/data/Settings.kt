@@ -7,7 +7,7 @@ import androidx.core.os.LocaleListCompat
 /** The few choices the user can make in the app's settings. Language is kept by AppCompat itself. */
 object Settings {
 
-    const val REPO_URL = "https://github.com/nthnbch/kalendar"
+    const val REPO_URL = "https://github.com/nthnbch/kalendium"
 
     /** Infomaniak's page where a sync password is created. */
     const val SYNC_SETUP_URL = "https://config.infomaniak.com/"

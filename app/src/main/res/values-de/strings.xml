@@ -80,7 +80,7 @@
     <string name="sign_out_title">Abmelden?</string>
     <string name="sign_out_text">Deine Termine bleiben auf dem Server; nur die Kopie auf diesem Gerät wird entfernt.</string>
     <string name="login_with_infomaniak">Mit Infomaniak anmelden</string>
-    <string name="login_with_infomaniak_hint">Du meldest dich auf der Seite von Infomaniak an, wie in der Mail-App. Kalendar sieht dein Passwort nie.</string>
+    <string name="login_with_infomaniak_hint">Du meldest dich auf der Seite von Infomaniak an, wie in der Mail-App. Kalendium sieht dein Passwort nie.</string>
     <string name="login_manual">Manuelle Eingabe (CalDAV)</string>
     <string name="login_manual_hint">Gib den Benutzernamen und das Passwort aus dem Infomaniak-Synchronisationsassistenten ein: einen Benutzernamen wie AB12345 (nicht deine E-Mail-Adresse) und ein App-Passwort, oder das Passwort deines Kontos, wenn du keine Zwei-Faktor-Authentifizierung nutzt.</string>
     <string name="login_cancelled">Anmeldung abgebrochen oder von Infomaniak abgelehnt.</string>
@@ -112,15 +112,15 @@
     <string name="settings_replies_hint">Erhalte eine Benachrichtigung, wenn ein Gast auf deine Einladung antwortet. Wird bei jeder Synchronisation geprüft, etwa alle 15 Minuten.</string>
     <string name="settings_security">Sicherheit</string>
     <string name="settings_lock">App sperren</string>
-    <string name="settings_lock_hint">Zum Öffnen von Kalendar wird dein Fingerabdruck, Gesicht, deine PIN, dein Muster oder Passwort verlangt. Die Widgets bleiben auf dem Startbildschirm sichtbar.</string>
+    <string name="settings_lock_hint">Zum Öffnen von Kalendium wird dein Fingerabdruck, Gesicht, deine PIN, dein Muster oder Passwort verlangt. Die Widgets bleiben auf dem Startbildschirm sichtbar.</string>
     <string name="settings_lock_unavailable">Richte zuerst in den Systemeinstellungen eine Bildschirmsperre ein (Fingerabdruck, PIN, Muster oder Passwort).</string>
     <string name="settings_about">Info</string>
     <string name="settings_version">Version</string>
     <string name="settings_latest">Neueste Version herunterladen</string>
     <string name="settings_source">Quellcode auf GitHub</string>
     <string name="settings_sync_setup">Synchronisierung einrichten</string>
-    <string name="lock_title">Kalendar entsperren</string>
-    <string name="lock_text">Kalendar ist gesperrt.</string>
+    <string name="lock_title">Kalendium entsperren</string>
+    <string name="lock_text">Kalendium ist gesperrt.</string>
     <string name="lock_unlock">Entsperren</string>
     <string name="channel_replies">Antworten auf Einladungen</string>
     <string name="reply_notice_accepted">%1$s hat zugesagt</string>
@@ -152,7 +152,7 @@
     <string name="update_install">Herunterladen und installieren</string>
     <string name="update_downloading">Wird heruntergeladen…</string>
     <string name="update_error">GitHub nicht erreichbar</string>
-    <string name="update_notice">Öffne Kalendar, um es herunterzuladen und zu installieren.</string>
+    <string name="update_notice">Öffne Kalendium, um es herunterzuladen und zu installieren.</string>
     <string name="settings_changelog">Neuigkeiten</string>
     <string name="search">Suchen</string>
     <string name="search_hint">Termine suchen</string>
@@ -179,6 +179,9 @@
     <string name="shortcut_new">Neuer Termin</string>
     <string name="shortcut_search">Suchen</string>
     <string name="tile_new">Neuer Termin</string>
+    <string-array name="changelog_1_6_0">
+        <item>Kalendar heißt jetzt Kalendium. Konten und Einstellungen bleiben erhalten.</item>
+    </string-array>
     <string-array name="changelog_1_5_2">
         <item>Neues App-Symbol: Das K hat einen Riss, wie jeder Buchstabe der Schrift DominiumFraktur</item>
     </string-array>
@@ -225,7 +228,7 @@
         <item>Neuer Termin: standardmässig 1 Std. ab 06:00; Standard-Erinnerung 1 Stunde vorher</item>
     </string-array>
     <string-array name="changelog_1_0_0">
-        <item>Erste Version von Kalendar, einem inoffiziellen Android-Kalender für Infomaniak (CalDAV)</item>
+        <item>Erste Version von Kalendium, einem inoffiziellen Android-Kalender für Infomaniak (CalDAV)</item>
         <item>Monats- und Agenda-Ansicht, mehrere Kalender</item>
         <item>Termine erstellen, bearbeiten und löschen, Erinnerungen</item>
         <item>Serientermine: dieser Termin, dieser und folgende, oder die ganze Serie</item>

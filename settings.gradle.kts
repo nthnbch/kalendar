@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Kalendar"
+rootProject.name = "Kalendium"
 include(":app")

@@ -96,7 +96,7 @@
         <item quantity="other">%d semaines avant</item>
     </plurals>
     <string name="login_with_infomaniak">Se connecter avec Infomaniak</string>
-    <string name="login_with_infomaniak_hint">Tu te connectes sur le site d’Infomaniak, comme dans l’app Mail. Kalendar ne voit jamais ton mot de passe.</string>
+    <string name="login_with_infomaniak_hint">Tu te connectes sur le site d’Infomaniak, comme dans l’app Mail. Kalendium ne voit jamais ton mot de passe.</string>
     <string name="login_manual">Saisie manuelle (CalDAV)</string>
     <string name="login_manual_hint">Entre l’identifiant et le mot de passe fournis par l’assistant de synchronisation Infomaniak : un identifiant de type AB12345 (pas ton e-mail) et un mot de passe d’application, ou celui de ton compte si tu n’as pas la double authentification.</string>
     <string name="login_cancelled">Connexion annulée ou refusée par Infomaniak.</string>
@@ -128,15 +128,15 @@
     <string name="settings_replies_hint">Reçois une notification quand un invité répond à ton invitation. Vérifié à chaque synchronisation, environ toutes les 15 minutes.</string>
     <string name="settings_security">Sécurité</string>
     <string name="settings_lock">Verrouiller l’app</string>
-    <string name="settings_lock_hint">Demande ton empreinte, ton visage, ton code, ton schéma ou ton mot de passe pour ouvrir Kalendar. Les widgets restent visibles sur l’écran d’accueil.</string>
+    <string name="settings_lock_hint">Demande ton empreinte, ton visage, ton code, ton schéma ou ton mot de passe pour ouvrir Kalendium. Les widgets restent visibles sur l’écran d’accueil.</string>
     <string name="settings_lock_unavailable">Configure d’abord un verrouillage d’écran (empreinte, code, schéma ou mot de passe) dans les réglages du système.</string>
     <string name="settings_about">À propos</string>
     <string name="settings_version">Version</string>
     <string name="settings_latest">Télécharger la dernière version</string>
     <string name="settings_source">Code source sur GitHub</string>
     <string name="settings_sync_setup">Configurer la synchronisation</string>
-    <string name="lock_title">Déverrouiller Kalendar</string>
-    <string name="lock_text">Kalendar est verrouillé.</string>
+    <string name="lock_title">Déverrouiller Kalendium</string>
+    <string name="lock_text">Kalendium est verrouillé.</string>
     <string name="lock_unlock">Déverrouiller</string>
     <string name="channel_replies">Réponses aux invitations</string>
     <string name="reply_notice_accepted">%1$s a accepté</string>
@@ -152,7 +152,7 @@
     <string name="update_install">Télécharger et installer</string>
     <string name="update_downloading">Téléchargement…</string>
     <string name="update_error">GitHub est inaccessible</string>
-    <string name="update_notice">Ouvre Kalendar pour la télécharger et l\'installer.</string>
+    <string name="update_notice">Ouvre Kalendium pour la télécharger et l\'installer.</string>
     <string name="settings_changelog">Nouveautés</string>
     <string name="search">Rechercher</string>
     <string name="search_hint">Rechercher un événement</string>
@@ -179,6 +179,9 @@
     <string name="shortcut_new">Nouvel événement</string>
     <string name="shortcut_search">Rechercher</string>
     <string name="tile_new">Nouvel événement</string>
+    <string-array name="changelog_1_6_0">
+        <item>Kalendar s\'appelle maintenant Kalendium. Comptes et réglages sont conservés.</item>
+    </string-array>
     <string-array name="changelog_1_5_2">
         <item>Nouvelle icône : le K est fissuré, comme toutes les lettres de la police DominiumFraktur</item>
     </string-array>
@@ -225,7 +228,7 @@
         <item>Nouvel événement : 1 h, à 06:00 par défaut ; rappel par défaut 1 heure avant</item>
     </string-array>
     <string-array name="changelog_1_0_0">
-        <item>Première version de Kalendar, un calendrier Android non officiel pour Infomaniak (CalDAV)</item>
+        <item>Première version de Kalendium, un calendrier Android non officiel pour Infomaniak (CalDAV)</item>
         <item>Vues mois et agenda, plusieurs calendriers</item>
         <item>Création, modification, suppression d\'événements, rappels</item>
         <item>Séries récurrentes : cette occurrence, celle-ci et les suivantes, ou toute la série</item>

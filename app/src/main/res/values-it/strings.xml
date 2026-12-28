@@ -80,7 +80,7 @@
     <string name="sign_out_title">Uscire?</string>
     <string name="sign_out_text">I tuoi eventi restano sul server; viene eliminata solo la copia su questo dispositivo.</string>
     <string name="login_with_infomaniak">Accedi con Infomaniak</string>
-    <string name="login_with_infomaniak_hint">Accedi dalla pagina di Infomaniak, come nell\'app Mail. Kalendar non vede mai la tua password.</string>
+    <string name="login_with_infomaniak_hint">Accedi dalla pagina di Infomaniak, come nell\'app Mail. Kalendium non vede mai la tua password.</string>
     <string name="login_manual">Inserimento manuale (CalDAV)</string>
     <string name="login_manual_hint">Inserisci l\'utente e la password dell\'assistente di sincronizzazione di Infomaniak: un utente come AB12345 (non la tua e-mail) e una password per app, oppure quella del tuo account se non usi la verifica in due passaggi.</string>
     <string name="login_cancelled">Accesso annullato o rifiutato da Infomaniak.</string>
@@ -112,15 +112,15 @@
     <string name="settings_replies_hint">Ricevi una notifica quando un invitato risponde al tuo invito. Controllo a ogni sincronizzazione, circa ogni 15 minuti.</string>
     <string name="settings_security">Sicurezza</string>
     <string name="settings_lock">Blocca l\'app</string>
-    <string name="settings_lock_hint">Richiede impronta, volto, PIN, sequenza o password per aprire Kalendar. I widget restano visibili nella schermata iniziale.</string>
+    <string name="settings_lock_hint">Richiede impronta, volto, PIN, sequenza o password per aprire Kalendium. I widget restano visibili nella schermata iniziale.</string>
     <string name="settings_lock_unavailable">Imposta prima un blocco schermo (impronta, PIN, sequenza o password) nelle impostazioni di sistema.</string>
     <string name="settings_about">Informazioni</string>
     <string name="settings_version">Versione</string>
     <string name="settings_latest">Scarica l\'ultima versione</string>
     <string name="settings_source">Codice sorgente su GitHub</string>
     <string name="settings_sync_setup">Configurare la sincronizzazione</string>
-    <string name="lock_title">Sblocca Kalendar</string>
-    <string name="lock_text">Kalendar è bloccato.</string>
+    <string name="lock_title">Sblocca Kalendium</string>
+    <string name="lock_text">Kalendium è bloccato.</string>
     <string name="lock_unlock">Sblocca</string>
     <string name="channel_replies">Risposte agli inviti</string>
     <string name="reply_notice_accepted">%1$s ha accettato</string>
@@ -156,7 +156,7 @@
     <string name="update_install">Scarica e installa</string>
     <string name="update_downloading">Download in corso…</string>
     <string name="update_error">GitHub non raggiungibile</string>
-    <string name="update_notice">Apri Kalendar per scaricarla e installarla.</string>
+    <string name="update_notice">Apri Kalendium per scaricarla e installarla.</string>
     <string name="settings_changelog">Novità</string>
     <string name="search">Cerca</string>
     <string name="search_hint">Cerca eventi</string>
@@ -183,6 +183,9 @@
     <string name="shortcut_new">Nuovo evento</string>
     <string name="shortcut_search">Cerca</string>
     <string name="tile_new">Nuovo evento</string>
+    <string-array name="changelog_1_6_0">
+        <item>Kalendar ora si chiama Kalendium. Account e impostazioni vengono conservate.</item>
+    </string-array>
     <string-array name="changelog_1_5_2">
         <item>Nuova icona: la K ha una crepa, come ogni lettera del carattere DominiumFraktur</item>
     </string-array>
@@ -229,7 +232,7 @@
         <item>Nuovo evento: 1 h alle 06:00 per impostazione predefinita; promemoria predefinito 1 ora prima</item>
     </string-array>
     <string-array name="changelog_1_0_0">
-        <item>Prima versione di Kalendar, un calendario Android non ufficiale per Infomaniak (CalDAV)</item>
+        <item>Prima versione di Kalendium, un calendario Android non ufficiale per Infomaniak (CalDAV)</item>
         <item>Viste mese e agenda, più calendari</item>
         <item>Creazione, modifica ed eliminazione di eventi, promemoria</item>
         <item>Serie ricorrenti: questa ripetizione, questa e le successive, o tutta la serie</item>

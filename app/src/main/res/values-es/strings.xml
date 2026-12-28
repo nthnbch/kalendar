@@ -80,7 +80,7 @@
     <string name="sign_out_title">¿Cerrar sesión?</string>
     <string name="sign_out_text">Tus eventos permanecen en el servidor; solo se borra la copia de este dispositivo.</string>
     <string name="login_with_infomaniak">Iniciar sesión con Infomaniak</string>
-    <string name="login_with_infomaniak_hint">Inicias sesión en la página de Infomaniak, como en la app Mail. Kalendar nunca ve tu contraseña.</string>
+    <string name="login_with_infomaniak_hint">Inicias sesión en la página de Infomaniak, como en la app Mail. Kalendium nunca ve tu contraseña.</string>
     <string name="login_manual">Entrada manual (CalDAV)</string>
     <string name="login_manual_hint">Introduce el usuario y la contraseña del asistente de sincronización de Infomaniak: un usuario como AB12345 (no tu correo) y una contraseña de aplicación, o la de tu cuenta si no usas la verificación en dos pasos.</string>
     <string name="login_cancelled">Inicio de sesión cancelado o rechazado por Infomaniak.</string>
@@ -112,15 +112,15 @@
     <string name="settings_replies_hint">Recibe una notificación cuando un invitado responde a tu invitación. Se comprueba en cada sincronización, aproximadamente cada 15 minutos.</string>
     <string name="settings_security">Seguridad</string>
     <string name="settings_lock">Bloquear la app</string>
-    <string name="settings_lock_hint">Pide tu huella, tu cara, tu PIN, tu patrón o tu contraseña para abrir Kalendar. Los widgets siguen visibles en la pantalla de inicio.</string>
+    <string name="settings_lock_hint">Pide tu huella, tu cara, tu PIN, tu patrón o tu contraseña para abrir Kalendium. Los widgets siguen visibles en la pantalla de inicio.</string>
     <string name="settings_lock_unavailable">Configura primero un bloqueo de pantalla (huella, PIN, patrón o contraseña) en los ajustes del sistema.</string>
     <string name="settings_about">Acerca de</string>
     <string name="settings_version">Versión</string>
     <string name="settings_latest">Descargar la última versión</string>
     <string name="settings_source">Código fuente en GitHub</string>
     <string name="settings_sync_setup">Configurar la sincronización</string>
-    <string name="lock_title">Desbloquear Kalendar</string>
-    <string name="lock_text">Kalendar está bloqueado.</string>
+    <string name="lock_title">Desbloquear Kalendium</string>
+    <string name="lock_text">Kalendium está bloqueado.</string>
     <string name="lock_unlock">Desbloquear</string>
     <string name="channel_replies">Respuestas a invitaciones</string>
     <string name="reply_notice_accepted">%1$s ha aceptado</string>
@@ -156,7 +156,7 @@
     <string name="update_install">Descargar e instalar</string>
     <string name="update_downloading">Descargando…</string>
     <string name="update_error">No se puede acceder a GitHub</string>
-    <string name="update_notice">Abre Kalendar para descargarla e instalarla.</string>
+    <string name="update_notice">Abre Kalendium para descargarla e instalarla.</string>
     <string name="settings_changelog">Novedades</string>
     <string name="search">Buscar</string>
     <string name="search_hint">Buscar eventos</string>
@@ -183,6 +183,9 @@
     <string name="shortcut_new">Nuevo evento</string>
     <string name="shortcut_search">Buscar</string>
     <string name="tile_new">Nuevo evento</string>
+    <string-array name="changelog_1_6_0">
+        <item>Kalendar ahora se llama Kalendium. Cuentas y ajustes se conservan.</item>
+    </string-array>
     <string-array name="changelog_1_5_2">
         <item>Nuevo icono: la K tiene una grieta, como cada letra de la tipografía DominiumFraktur</item>
     </string-array>
@@ -229,7 +232,7 @@
         <item>Nuevo evento: 1 h a las 06:00 por defecto; recordatorio por defecto 1 hora antes</item>
     </string-array>
     <string-array name="changelog_1_0_0">
-        <item>Primera versión de Kalendar, un calendario Android no oficial para Infomaniak (CalDAV)</item>
+        <item>Primera versión de Kalendium, un calendario Android no oficial para Infomaniak (CalDAV)</item>
         <item>Vistas de mes y de agenda, varios calendarios</item>
         <item>Crear, editar y eliminar eventos, recordatorios</item>
         <item>Series recurrentes: esta repetición, esta y las siguientes, o toda la serie</item>

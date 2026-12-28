@@ -1,12 +1,12 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Icône de Kalendar"></p>
+<p align="center"><img src="docs/icon.png" width="128" alt="Icône de Kalendium"></p>
 
-# Kalendar
+# Kalendium
 
 🇫🇷 **Français** · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md)
 
 Une application de calendrier Android **non officielle** pour un compte [Infomaniak](https://www.infomaniak.com), avec deux widgets (agenda et mois). Elle lit et écrit tes calendriers directement par CalDAV : pas besoin de l'assistant de synchronisation ni des applications Infomaniak.
 
-**[⬇ Télécharger la dernière version](https://github.com/nthnbch/kalendar/releases/latest)** (fichier `.apk`, Android 8.0 minimum) · [Installation en 3 minutes](#installer-kalendar)
+**[⬇ Télécharger la dernière version](https://github.com/nthnbch/kalendium/releases/latest)** (fichier `.apk`, Android 8.0 minimum) · [Installation en 3 minutes](#installer-kalendium)
 
 > Projet personnel, sans lien avec Infomaniak. Le code est sous ta responsabilité : fais une sauvegarde de ton agenda avant de l'essayer sur des données importantes.
 
@@ -73,14 +73,14 @@ Les widgets suivent le thème du système. Les données des captures sont fictiv
 - **Synchronisation** : toutes les 15 minutes, à l'ouverture, et à la demande. Les modifications sont refusées si l'événement a changé entre-temps sur le serveur (aucun écrasement silencieux).
 - **Confidentialité** : le mot de passe est chiffré avec le Keystore Android ; l'app ne parle qu'à ton serveur CalDAV.
 
-## Installer Kalendar
+## Installer Kalendium
 
 Pas besoin de compiler quoi que ce soit : l'application est publiée toute prête.
 
 ### 1. Télécharger l'application
 
-1. Sur ton téléphone Android, ouvre la page des [**releases**](https://github.com/nthnbch/kalendar/releases/latest).
-2. Télécharge le fichier **`Kalendar-x.y.z.apk`** de la dernière version.
+1. Sur ton téléphone Android, ouvre la page des [**releases**](https://github.com/nthnbch/kalendium/releases/latest).
+2. Télécharge le fichier **`Kalendium-x.y.z.apk`** de la dernière version.
 3. Ouvre-le. Android te demande d'autoriser l'installation d'applications depuis ce navigateur (ou ce gestionnaire de fichiers) : accepte, puis appuie sur *Installer*. Android 8.0 minimum.
 
 Les versions suivantes s'installent par-dessus, sans perdre tes réglages. Une fois l'app installée, elle te prévient elle-même quand une nouvelle version sort et peut la télécharger (*Réglages → Mises à jour*).
@@ -99,19 +99,19 @@ Dans l'app : serveur `https://sync.infomaniak.com`, identifiant et mot de passe 
 
 ### 4. Ajouter les widgets
 
-Appui long sur l'écran d'accueil → *Widgets* → *Kalendar* → *Agenda* ou *Mois*.
+Appui long sur l'écran d'accueil → *Widgets* → *Kalendium* → *Agenda* ou *Mois*.
 
 ### 5. Réglages
 
-Menu ☰ → *Réglages* : langue, thème, notification des réponses aux invitations, verrouillage de l'app, mises à jour, version et lien vers le code source ([github.com/nthnbch/kalendar](https://github.com/nthnbch/kalendar)).
+Menu ☰ → *Réglages* : langue, thème, notification des réponses aux invitations, verrouillage de l'app, mises à jour, version et lien vers le code source ([github.com/nthnbch/kalendium](https://github.com/nthnbch/kalendium)).
 
 ## Pour les développeurs : compiler soi-même
 
 Prérequis : **JDK 17** et le **SDK Android** (variable `ANDROID_HOME`, ou `sdk.dir` dans `local.properties`).
 
 ```bash
-git clone https://github.com/nthnbch/kalendar.git
-cd kalendar
+git clone https://github.com/nthnbch/kalendium.git
+cd kalendium
 ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
@@ -158,7 +158,7 @@ adb shell am force-stop ch.nthnbch.kalendar.demo   # puis ouvrir l'app
 ## Structure
 
 ```
-app/src/main/java/ch/nthnbch/kalendar/
+app/src/main/java/ch/nthnbch/kalendium/
   dav/      client CalDAV (OkHttp)
   ical/     analyse / écriture iCalendar, récurrences
   data/     base locale, synchronisation, alarmes, compte chiffré

@@ -35,7 +35,7 @@ import java.util.concurrent.TimeUnit
 object Updater {
 
     const val CHANNEL = "updates"
-    private const val API = "https://api.github.com/repos/nthnbch/kalendar/releases/latest"
+    private const val API = "https://api.github.com/repos/nthnbch/kalendium/releases/latest"
 
     data class Release(val version: String, val apkUrl: String)
 
@@ -68,7 +68,7 @@ object Updater {
 
     suspend fun download(context: Context, release: Release): File = withContext(Dispatchers.IO) {
         val dir = File(context.cacheDir, "updates").apply { deleteRecursively(); mkdirs() }
-        val file = File(dir, "Kalendar-${release.version}.apk")
+        val file = File(dir, "Kalendium-${release.version}.apk")
         client.newCall(Request.Builder().url(release.apkUrl).build()).execute().use { response ->
             check(response.isSuccessful) { "HTTP ${response.code}" }
             response.body!!.byteStream().use { input -> file.outputStream().use { input.copyTo(it) } }

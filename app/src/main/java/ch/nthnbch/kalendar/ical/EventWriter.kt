@@ -34,7 +34,7 @@ data class SeriesSplit(val truncated: String, val created: String)
 
 object EventWriter {
 
-    private const val PRODID = "-//nthnbch//Kalendar//EN"
+    private const val PRODID = "-//nthnbch//Kalendium//EN"
     private val DATE: DateTimeFormatter = DateTimeFormatter.BASIC_ISO_DATE
     private val DATE_TIME: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss")
 
