@@ -183,6 +183,9 @@
     <string name="shortcut_new">Nuevo evento</string>
     <string name="shortcut_search">Buscar</string>
     <string name="tile_new">Nuevo evento</string>
+    <string-array name="changelog_1_5_1">
+        <item>Nuevo icono: la K tiene una grieta, como cada letra de la tipografía DominiumFraktur</item>
+    </string-array>
     <string-array name="changelog_1_5_0">
         <item>Nuevo: búsqueda de eventos por título, lugar, notas o invitado</item>
         <item>Nuevo: vistas de semana y día, desde la barra superior</item>

@@ -179,6 +179,9 @@
     <string name="shortcut_new">Neuer Termin</string>
     <string name="shortcut_search">Suchen</string>
     <string name="tile_new">Neuer Termin</string>
+    <string-array name="changelog_1_5_1">
+        <item>Neues App-Symbol: Das K hat einen Riss, wie jeder Buchstabe der Schrift DominiumFraktur</item>
+    </string-array>
     <string-array name="changelog_1_5_0">
         <item>Neu: Termine nach Titel, Ort, Notizen oder Gast suchen</item>
         <item>Neu: Wochen- und Tagesansicht, in der oberen Leiste wählbar</item>

@@ -180,6 +180,9 @@
     <string name="shortcut_new">New event</string>
     <string name="shortcut_search">Search</string>
     <string name="tile_new">New event</string>
+    <string-array name="changelog_1_5_1">
+        <item>New app icon: the K has a crack, like every letter of the DominiumFraktur typeface</item>
+    </string-array>
     <string-array name="changelog_1_5_0">
         <item>New: search events by title, place, notes or guest</item>
         <item>New: week and day views, switch from the top bar</item>
