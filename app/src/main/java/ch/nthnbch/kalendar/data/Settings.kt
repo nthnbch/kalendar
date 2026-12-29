@@ -12,9 +12,6 @@ object Settings {
     /** Infomaniak's page where a sync password is created. */
     const val SYNC_SETUP_URL = "https://config.infomaniak.com/"
 
-    /** GitHub redirects this to the newest release, where the APK can be downloaded. */
-    const val LATEST_RELEASE_URL = "$REPO_URL/releases/latest"
-
     /** Languages the app is translated into, as BCP 47 tags. */
     val LANGUAGES = listOf("en", "fr", "de", "es", "it")
 

@@ -130,10 +130,8 @@
     <string name="settings_lock">Verrouiller l’app</string>
     <string name="settings_lock_hint">Demande ton empreinte, ton visage, ton code, ton schéma ou ton mot de passe pour ouvrir Kalendium. Les widgets restent visibles sur l’écran d’accueil.</string>
     <string name="settings_lock_unavailable">Configure d’abord un verrouillage d’écran (empreinte, code, schéma ou mot de passe) dans les réglages du système.</string>
-    <string name="settings_about">À propos</string>
     <string name="settings_version">Version</string>
-    <string name="settings_latest">Télécharger la dernière version</string>
-    <string name="settings_source">Code source sur GitHub</string>
+    <string name="settings_source">Code source</string>
     <string name="settings_sync_setup">Configurer la synchronisation</string>
     <string name="lock_title">Déverrouiller Kalendium</string>
     <string name="lock_text">Kalendium est verrouillé.</string>
@@ -179,6 +177,9 @@
     <string name="shortcut_new">Nouvel événement</string>
     <string name="shortcut_search">Rechercher</string>
     <string name="tile_new">Nouvel événement</string>
+    <string-array name="changelog_1_6_2">
+        <item>Nouvelle page de réglages : des cartes plus claires, avec toutes les options visibles d\'un coup d\'œil</item>
+    </string-array>
     <string-array name="changelog_1_6_0">
         <item>Kalendar s\'appelle maintenant Kalendium. Comptes et réglages sont conservés.</item>
     </string-array>

@@ -114,10 +114,8 @@
     <string name="settings_lock">App sperren</string>
     <string name="settings_lock_hint">Zum Öffnen von Kalendium wird dein Fingerabdruck, Gesicht, deine PIN, dein Muster oder Passwort verlangt. Die Widgets bleiben auf dem Startbildschirm sichtbar.</string>
     <string name="settings_lock_unavailable">Richte zuerst in den Systemeinstellungen eine Bildschirmsperre ein (Fingerabdruck, PIN, Muster oder Passwort).</string>
-    <string name="settings_about">Info</string>
     <string name="settings_version">Version</string>
-    <string name="settings_latest">Neueste Version herunterladen</string>
-    <string name="settings_source">Quellcode auf GitHub</string>
+    <string name="settings_source">Quellcode</string>
     <string name="settings_sync_setup">Synchronisierung einrichten</string>
     <string name="lock_title">Kalendium entsperren</string>
     <string name="lock_text">Kalendium ist gesperrt.</string>
@@ -179,6 +177,9 @@
     <string name="shortcut_new">Neuer Termin</string>
     <string name="shortcut_search">Suchen</string>
     <string name="tile_new">Neuer Termin</string>
+    <string-array name="changelog_1_6_2">
+        <item>Neue Einstellungsseite: übersichtlichere Karten, alle Optionen auf einen Blick</item>
+    </string-array>
     <string-array name="changelog_1_6_0">
         <item>Kalendar heißt jetzt Kalendium. Konten und Einstellungen bleiben erhalten.</item>
     </string-array>

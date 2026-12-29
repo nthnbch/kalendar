@@ -114,10 +114,8 @@
     <string name="settings_lock">Bloquear la app</string>
     <string name="settings_lock_hint">Pide tu huella, tu cara, tu PIN, tu patrón o tu contraseña para abrir Kalendium. Los widgets siguen visibles en la pantalla de inicio.</string>
     <string name="settings_lock_unavailable">Configura primero un bloqueo de pantalla (huella, PIN, patrón o contraseña) en los ajustes del sistema.</string>
-    <string name="settings_about">Acerca de</string>
     <string name="settings_version">Versión</string>
-    <string name="settings_latest">Descargar la última versión</string>
-    <string name="settings_source">Código fuente en GitHub</string>
+    <string name="settings_source">Código fuente</string>
     <string name="settings_sync_setup">Configurar la sincronización</string>
     <string name="lock_title">Desbloquear Kalendium</string>
     <string name="lock_text">Kalendium está bloqueado.</string>
@@ -183,6 +181,9 @@
     <string name="shortcut_new">Nuevo evento</string>
     <string name="shortcut_search">Buscar</string>
     <string name="tile_new">Nuevo evento</string>
+    <string-array name="changelog_1_6_2">
+        <item>Nueva página de ajustes: tarjetas más claras, con todas las opciones a la vista</item>
+    </string-array>
     <string-array name="changelog_1_6_0">
         <item>Kalendar ahora se llama Kalendium. Cuentas y ajustes se conservan.</item>
     </string-array>
