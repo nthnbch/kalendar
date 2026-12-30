@@ -176,6 +176,9 @@
     <string name="shortcut_new">Nouvel événement</string>
     <string name="shortcut_search">Rechercher</string>
     <string name="tile_new">Nouvel événement</string>
+    <string-array name="changelog_1_6_5">
+        <item>La recherche de mise à jour n’affiche plus « GitHub est inaccessible » quand le quota horaire de GitHub est atteint</item>
+    </string-array>
     <string-array name="changelog_1_6_4">
         <item>Les notifications de mise à jour sonnent et ouvrent directement le bouton d’installation</item>
         <item>Page Réglages réorganisée : même ordre, mêmes boutons et mêmes mots dans toutes les apps Dominium</item>

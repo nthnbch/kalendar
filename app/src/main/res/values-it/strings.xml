@@ -180,6 +180,9 @@
     <string name="shortcut_new">Nuovo evento</string>
     <string name="shortcut_search">Cerca</string>
     <string name="tile_new">Nuovo evento</string>
+    <string-array name="changelog_1_6_5">
+        <item>La ricerca di aggiornamenti non fallisce più quando il limite orario di GitHub è esaurito</item>
+    </string-array>
     <string-array name="changelog_1_6_4">
         <item>Le notifiche di aggiornamento suonano e aprono direttamente l’installazione</item>
         <item>Impostazioni riorganizzate: stesso ordine, stessi pulsanti e stesse parole in tutte le app Dominium</item>

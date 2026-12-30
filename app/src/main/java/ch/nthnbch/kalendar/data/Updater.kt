@@ -25,7 +25,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import org.json.JSONObject
 import java.io.File
 import java.util.concurrent.TimeUnit
 
@@ -40,25 +39,28 @@ object Updater {
 
     /** Set when the notification asks to land on the settings, where the install button is. */
     val openSettings = mutableStateOf(false)
-    private const val API = "https://api.github.com/repos/nthnbch/kalendium/releases/latest"
+    private const val REPO = "https://github.com/nthnbch/kalendium"
 
     data class Release(val version: String, val apkUrl: String)
 
     private val client by lazy { OkHttpClient.Builder().callTimeout(120, TimeUnit.SECONDS).build() }
 
-    /** The newest published release, or null when it cannot be read. */
+    /**
+     * The newest published release, or null when it cannot be read. GitHub's public page answers with a redirect to the newest
+     * version. Its API would say the same, but allows only 60 requests an hour for a whole home network.
+     */
     suspend fun latest(): Release? = withContext(Dispatchers.IO) {
         runCatching {
-            client.newCall(Request.Builder().url(API).header("Accept", "application/vnd.github+json").build()).execute().use { response ->
-                if (!response.isSuccessful) return@use null
-                val json = JSONObject(response.body!!.string())
-                val assets = json.getJSONArray("assets")
-                val apk = (0 until assets.length()).map { assets.getJSONObject(it) }.firstOrNull { it.getString("name").endsWith(".apk") }
-                    ?: return@use null
-                Release(json.getString("tag_name").removePrefix("v"), apk.getString("browser_download_url"))
+            val asking = client.newBuilder().followRedirects(false).build()
+            asking.newCall(Request.Builder().url("$REPO/releases/latest").head().build()).execute().use { response ->
+                versionIn(response.header("Location"))?.let { Release(it, "$REPO/releases/download/v$it/Kalendium-$it.apk") }
             }
         }.getOrNull()
     }
+
+    /** "…/releases/tag/v1.2.3" → "1.2.3"; null for anything else. */
+    internal fun versionIn(location: String?): String? =
+        location?.substringAfter("/releases/tag/", "")?.removePrefix("v")?.takeIf { it.matches(Regex("[0-9][0-9A-Za-z.-]*")) }
 
     fun isNewer(release: Release): Boolean {
         fun parts(v: String) = v.split('.', '-').map { it.toIntOrNull() ?: 0 }

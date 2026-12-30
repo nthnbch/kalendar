@@ -176,6 +176,9 @@
     <string name="shortcut_new">Neuer Termin</string>
     <string name="shortcut_search">Suchen</string>
     <string name="tile_new">Neuer Termin</string>
+    <string-array name="changelog_1_6_5">
+        <item>Die Update-Suche scheitert nicht mehr, wenn das Stundenlimit von GitHub erreicht ist</item>
+    </string-array>
     <string-array name="changelog_1_6_4">
         <item>Update-Benachrichtigungen ertönen jetzt und öffnen direkt die Installation</item>
         <item>Einstellungen neu geordnet: gleiche Reihenfolge, Schaltflächen und Wörter in allen Dominium-Apps</item>
