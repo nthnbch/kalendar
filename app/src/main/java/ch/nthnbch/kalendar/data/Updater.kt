@@ -8,6 +8,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.Settings as AndroidSettings
+import androidx.compose.runtime.mutableStateOf
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
@@ -34,7 +35,11 @@ import java.util.concurrent.TimeUnit
  */
 object Updater {
 
-    const val CHANNEL = "updates"
+    const val CHANNEL = "new_version"
+    const val EXTRA_SETTINGS = "open_settings"
+
+    /** Set when the notification asks to land on the settings, where the install button is. */
+    val openSettings = mutableStateOf(false)
     private const val API = "https://api.github.com/repos/nthnbch/kalendium/releases/latest"
 
     data class Release(val version: String, val apkUrl: String)
@@ -92,8 +97,10 @@ object Updater {
     }
 
     fun createChannel(context: Context) {
-        val channel = NotificationChannel(CHANNEL, context.getString(R.string.settings_updates), NotificationManager.IMPORTANCE_LOW)
-        context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        val channel = NotificationChannel(CHANNEL, context.getString(R.string.settings_updates), NotificationManager.IMPORTANCE_DEFAULT)
+        val manager = context.getSystemService(NotificationManager::class.java)
+        manager.deleteNotificationChannel("updates")   // the first one was silent, and Android never lets an app raise a channel
+        manager.createNotificationChannel(channel)
     }
 
     fun schedule(context: Context) {
@@ -102,12 +109,13 @@ object Updater {
         WorkManager.getInstance(context).enqueueUniquePeriodicWork("update-check", ExistingPeriodicWorkPolicy.KEEP, request)
     }
 
-    internal fun notify(context: Context, release: Release) {
+    internal fun notify(context: Context, release: Release): Boolean {
         val granted = android.os.Build.VERSION.SDK_INT < 33 ||
             ContextCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
-        if (!granted) return
+        if (!granted) return false
         val open = PendingIntent.getActivity(
-            context, 0, Intent(context, ch.nthnbch.kalendar.ui.MainActivity::class.java).putExtra("open_settings", true),
+            context, 7001,
+            Intent(context, ch.nthnbch.kalendar.ui.MainActivity::class.java).putExtra(EXTRA_SETTINGS, true).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val notification = NotificationCompat.Builder(context, CHANNEL)
@@ -118,6 +126,7 @@ object Updater {
             .setContentIntent(open)
             .build()
         context.getSystemService(NotificationManager::class.java).notify(7001, notification)
+        return true
     }
 }
 
@@ -127,8 +136,8 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         if (!Settings.updateCheck(applicationContext)) return Result.success()
         val release = Updater.latest() ?: return Result.success()
         if (Updater.isNewer(release) && Settings.lastUpdateNotified(applicationContext) != release.version) {
-            Settings.setLastUpdateNotified(applicationContext, release.version)
-            Updater.notify(applicationContext, release)
+            // Remembered only once shown: without the permission, it is tried again the next day.
+            if (Updater.notify(applicationContext, release)) Settings.setLastUpdateNotified(applicationContext, release.version)
         }
         return Result.success()
     }

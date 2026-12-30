@@ -29,6 +29,7 @@ import ch.nthnbch.kalendar.R
 import ch.nthnbch.kalendar.data.InfomaniakAuth
 import ch.nthnbch.kalendar.data.Repository
 import ch.nthnbch.kalendar.data.Settings
+import ch.nthnbch.kalendar.data.Updater
 
 class MainActivity : AppCompatActivity() {
 
@@ -43,6 +44,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) {
             link = Links.parse(intent)
+            if (intent.getBooleanExtra(Updater.EXTRA_SETTINGS, false)) Updater.openSettings.value = true
             redirect = InfomaniakAuth.redirectFrom(this, intent)
         }
         val repository = Repository.get(this)
@@ -75,6 +77,7 @@ class MainActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         Links.parse(intent)?.let { link = it }
+        if (intent.getBooleanExtra(Updater.EXTRA_SETTINGS, false)) Updater.openSettings.value = true
         InfomaniakAuth.redirectFrom(this, intent)?.let { redirect = it }
     }
 }

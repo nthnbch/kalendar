@@ -120,17 +120,16 @@
     <string name="settings">Settings</string>
     <string name="settings_appearance">Appearance</string>
     <string name="settings_language">Language</string>
-    <string name="settings_system">System default</string>
+    <string name="settings_system">System</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
-    <string name="settings_notifications">Notifications</string>
     <string name="settings_replies">Replies to invitations</string>
-    <string name="settings_replies_hint">Get a notification when a guest answers your invitation. Checked at every synchronisation, about every 15 minutes.</string>
-    <string name="settings_security">Security</string>
+    <string name="settings_replies_hint">A notification when a guest answers</string>
+    <string name="settings_security">Security and privacy</string>
     <string name="settings_lock">Lock the app</string>
-    <string name="settings_lock_hint">Ask for your fingerprint, face, PIN, pattern or password to open Kalendium. The widgets stay visible on the home screen.</string>
-    <string name="settings_lock_unavailable">Set up a screen lock (fingerprint, PIN, pattern or password) in the system settings first.</string>
+    <string name="settings_lock_hint">Fingerprint, face or PIN each time you open it. The widgets stay visible</string>
+    <string name="settings_lock_unavailable">Set a screen lock on your phone first</string>
     <string name="settings_version">Version</string>
     <string name="settings_source">Source code</string>
     <string name="settings_sync_setup">Sync setup</string>
@@ -142,8 +141,8 @@
     <string name="reply_notice_declined">%1$s declined</string>
     <string name="reply_notice_tentative">%1$s replied maybe</string>
     <string name="settings_updates">Updates</string>
-    <string name="settings_update_auto">Check for updates automatically</string>
-    <string name="settings_update_auto_hint">A notification tells you when a new version is published on GitHub.</string>
+    <string name="settings_update_auto">Automatic check</string>
+    <string name="settings_update_auto_hint">A notification when a new version is out</string>
     <string name="update_check">Check for updates</string>
     <string name="update_checking">Checking…</string>
     <string name="update_uptodate">Up to date</string>
@@ -168,7 +167,7 @@
     <string name="settings_calendar">Calendar</string>
     <string name="settings_first_day">First day of the week</string>
     <string name="settings_week_numbers">Week numbers</string>
-    <string name="settings_week_numbers_hint">Show them in the month and week views</string>
+    <string name="settings_week_numbers_hint">In the month and week views</string>
     <string name="quick_label">Quick add</string>
     <string name="quick_hint">e.g. Dentist Thursday 2pm</string>
     <string name="quick_apply">Fill in the form</string>
@@ -178,6 +177,11 @@
     <string name="shortcut_new">New event</string>
     <string name="shortcut_search">Search</string>
     <string name="tile_new">New event</string>
+    <string-array name="changelog_1_6_4">
+        <item>Update notifications now make a sound and open the install button</item>
+        <item>Settings page reorganised: the same order, buttons and words in every Dominium app</item>
+        <item>Signing out is now in the settings</item>
+    </string-array>
     <string-array name="changelog_1_6_3">
         <item>Settings now open with the gear at the top right</item>
     </string-array>
@@ -241,4 +245,5 @@
         <item>Agenda and month widgets (event names in each cell)</item>
         <item>Offline mode</item>
     </string-array>
+    <string name="settings_account">Account</string>
 </resources>

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -39,6 +40,7 @@ private class Release(val version: String, val date: LocalDate, val notes: Int)
 
 /** Newest first. The notes are string arrays, so each language carries its own text. */
 private val RELEASES = listOf(
+    Release("1.6.4", LocalDate.of(2026, 12, 30), R.array.changelog_1_6_4),
     Release("1.6.3", LocalDate.of(2026, 12, 30), R.array.changelog_1_6_3),
     Release("1.6.2", LocalDate.of(2026, 12, 29), R.array.changelog_1_6_2),
     Release("1.6.0", LocalDate.of(2026, 12, 28), R.array.changelog_1_6_0),
@@ -63,7 +65,7 @@ fun ChangelogScreen(onClose: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                navigationIcon = { IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.cancel)) } },
+                navigationIcon = { IconButton(onClick = onClose, Modifier.size(55.dp)) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.cancel)) } },
                 title = { Text(stringResource(R.string.settings_changelog), fontWeight = FontWeight.SemiBold) },
             )
         },

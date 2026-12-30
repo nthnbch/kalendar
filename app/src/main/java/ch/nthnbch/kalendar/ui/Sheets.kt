@@ -55,7 +55,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ch.nthnbch.kalendar.R
 import ch.nthnbch.kalendar.data.Repository
 import ch.nthnbch.kalendar.data.Snapshot
-import ch.nthnbch.kalendar.data.SyncWorker
 import ch.nthnbch.kalendar.ical.Occurrence
 import ch.nthnbch.kalendar.ical.Scope
 import kotlinx.coroutines.launch
@@ -256,11 +255,9 @@ fun reminderLabel(context: Context, minutes: Int): String = when {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CalendarsSheet(repository: Repository, snapshot: Snapshot, onDismiss: () -> Unit, onSync: () -> Unit) {
-    val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val account by repository.account.collectAsStateWithLifecycle()
     val syncing by repository.syncing.collectAsStateWithLifecycle()
-    var confirmSignOut by remember { mutableStateOf(false) }
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
@@ -303,26 +300,7 @@ fun CalendarsSheet(repository: Repository, snapshot: Snapshot, onDismiss: () -> 
             }
 
             HorizontalDivider()
-            Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedButton(onClick = { confirmSignOut = true }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.sign_out)) }
-                Button(onClick = onSync, enabled = !syncing, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.sync_now)) }
-            }
+            Button(onClick = onSync, enabled = !syncing, modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp)) { Text(stringResource(R.string.sync_now)) }
         }
-    }
-
-    if (confirmSignOut) {
-        AlertDialog(
-            onDismissRequest = { confirmSignOut = false },
-            title = { Text(stringResource(R.string.sign_out_title)) },
-            text = { Text(stringResource(R.string.sign_out_text)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    confirmSignOut = false
-                    SyncWorker.cancel(context)
-                    scope.launch { repository.signOut() }
-                }) { Text(stringResource(R.string.sign_out)) }
-            },
-            dismissButton = { TextButton(onClick = { confirmSignOut = false }) { Text(stringResource(R.string.cancel)) } },
-        )
     }
 }

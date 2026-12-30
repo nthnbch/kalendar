@@ -123,13 +123,12 @@
     <string name="settings_theme">Thème</string>
     <string name="settings_theme_light">Clair</string>
     <string name="settings_theme_dark">Sombre</string>
-    <string name="settings_notifications">Notifications</string>
     <string name="settings_replies">Réponses aux invitations</string>
-    <string name="settings_replies_hint">Reçois une notification quand un invité répond à ton invitation. Vérifié à chaque synchronisation, environ toutes les 15 minutes.</string>
-    <string name="settings_security">Sécurité</string>
+    <string name="settings_replies_hint">Une notification quand un invité répond</string>
+    <string name="settings_security">Sécurité et vie privée</string>
     <string name="settings_lock">Verrouiller l’app</string>
-    <string name="settings_lock_hint">Demande ton empreinte, ton visage, ton code, ton schéma ou ton mot de passe pour ouvrir Kalendium. Les widgets restent visibles sur l’écran d’accueil.</string>
-    <string name="settings_lock_unavailable">Configure d’abord un verrouillage d’écran (empreinte, code, schéma ou mot de passe) dans les réglages du système.</string>
+    <string name="settings_lock_hint">Empreinte, visage ou code à chaque ouverture. Les widgets restent visibles</string>
+    <string name="settings_lock_unavailable">Configure d’abord un verrouillage d’écran sur ton téléphone</string>
     <string name="settings_version">Version</string>
     <string name="settings_source">Code source</string>
     <string name="settings_sync_setup">Configurer la synchronisation</string>
@@ -141,8 +140,8 @@
     <string name="reply_notice_declined">%1$s a refusé</string>
     <string name="reply_notice_tentative">%1$s a répondu peut-être</string>
     <string name="settings_updates">Mises à jour</string>
-    <string name="settings_update_auto">Vérifier les mises à jour automatiquement</string>
-    <string name="settings_update_auto_hint">Une notification t\'avertit quand une nouvelle version est publiée sur GitHub.</string>
+    <string name="settings_update_auto">Recherche automatique</string>
+    <string name="settings_update_auto_hint">Une notification quand une nouvelle version sort</string>
     <string name="update_check">Rechercher une mise à jour</string>
     <string name="update_checking">Recherche…</string>
     <string name="update_uptodate">À jour</string>
@@ -167,7 +166,7 @@
     <string name="settings_calendar">Calendrier</string>
     <string name="settings_first_day">Premier jour de la semaine</string>
     <string name="settings_week_numbers">Numéros de semaine</string>
-    <string name="settings_week_numbers_hint">Affichés dans les vues mois et semaine</string>
+    <string name="settings_week_numbers_hint">Dans les vues mois et semaine</string>
     <string name="quick_label">Saisie rapide</string>
     <string name="quick_hint">ex. Dentiste jeudi 14h</string>
     <string name="quick_apply">Remplir le formulaire</string>
@@ -177,6 +176,11 @@
     <string name="shortcut_new">Nouvel événement</string>
     <string name="shortcut_search">Rechercher</string>
     <string name="tile_new">Nouvel événement</string>
+    <string-array name="changelog_1_6_4">
+        <item>Les notifications de mise à jour sonnent et ouvrent directement le bouton d’installation</item>
+        <item>Page Réglages réorganisée : même ordre, mêmes boutons et mêmes mots dans toutes les apps Dominium</item>
+        <item>La déconnexion se trouve maintenant dans les réglages</item>
+    </string-array>
     <string-array name="changelog_1_6_3">
         <item>Les réglages s\'ouvrent maintenant avec la roue dentée en haut à droite</item>
     </string-array>
@@ -240,4 +244,5 @@
         <item>Widgets agenda et mois (noms des événements dans chaque case)</item>
         <item>Mode hors ligne</item>
     </string-array>
+    <string name="settings_account">Compte</string>
 </resources>

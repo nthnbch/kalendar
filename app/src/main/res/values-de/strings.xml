@@ -103,17 +103,16 @@
     <string name="settings">Einstellungen</string>
     <string name="settings_appearance">Darstellung</string>
     <string name="settings_language">Sprache</string>
-    <string name="settings_system">Systemstandard</string>
+    <string name="settings_system">System</string>
     <string name="settings_theme">Design</string>
     <string name="settings_theme_light">Hell</string>
     <string name="settings_theme_dark">Dunkel</string>
-    <string name="settings_notifications">Benachrichtigungen</string>
     <string name="settings_replies">Antworten auf Einladungen</string>
-    <string name="settings_replies_hint">Erhalte eine Benachrichtigung, wenn ein Gast auf deine Einladung antwortet. Wird bei jeder Synchronisation geprüft, etwa alle 15 Minuten.</string>
-    <string name="settings_security">Sicherheit</string>
+    <string name="settings_replies_hint">Eine Benachrichtigung, wenn ein Gast antwortet</string>
+    <string name="settings_security">Sicherheit und Datenschutz</string>
     <string name="settings_lock">App sperren</string>
-    <string name="settings_lock_hint">Zum Öffnen von Kalendium wird dein Fingerabdruck, Gesicht, deine PIN, dein Muster oder Passwort verlangt. Die Widgets bleiben auf dem Startbildschirm sichtbar.</string>
-    <string name="settings_lock_unavailable">Richte zuerst in den Systemeinstellungen eine Bildschirmsperre ein (Fingerabdruck, PIN, Muster oder Passwort).</string>
+    <string name="settings_lock_hint">Fingerabdruck, Gesicht oder PIN bei jedem Öffnen. Die Widgets bleiben sichtbar</string>
+    <string name="settings_lock_unavailable">Richte zuerst eine Bildschirmsperre auf deinem Telefon ein</string>
     <string name="settings_version">Version</string>
     <string name="settings_source">Quellcode</string>
     <string name="settings_sync_setup">Synchronisierung einrichten</string>
@@ -141,8 +140,8 @@
         <item quantity="other">%d Wochen vorher</item>
     </plurals>
     <string name="settings_updates">Updates</string>
-    <string name="settings_update_auto">Automatisch nach Updates suchen</string>
-    <string name="settings_update_auto_hint">Eine Benachrichtigung meldet, wenn auf GitHub eine neue Version erscheint.</string>
+    <string name="settings_update_auto">Automatische Suche</string>
+    <string name="settings_update_auto_hint">Eine Benachrichtigung bei jeder neuen Version</string>
     <string name="update_check">Nach Updates suchen</string>
     <string name="update_checking">Suche…</string>
     <string name="update_uptodate">Aktuell</string>
@@ -167,7 +166,7 @@
     <string name="settings_calendar">Kalender</string>
     <string name="settings_first_day">Erster Wochentag</string>
     <string name="settings_week_numbers">Kalenderwochen</string>
-    <string name="settings_week_numbers_hint">In der Monats- und Wochenansicht anzeigen</string>
+    <string name="settings_week_numbers_hint">In der Monats- und Wochenansicht</string>
     <string name="quick_label">Schnelleingabe</string>
     <string name="quick_hint">z. B. Zahnarzt Donnerstag 14 Uhr</string>
     <string name="quick_apply">Formular ausfüllen</string>
@@ -177,6 +176,11 @@
     <string name="shortcut_new">Neuer Termin</string>
     <string name="shortcut_search">Suchen</string>
     <string name="tile_new">Neuer Termin</string>
+    <string-array name="changelog_1_6_4">
+        <item>Update-Benachrichtigungen ertönen jetzt und öffnen direkt die Installation</item>
+        <item>Einstellungen neu geordnet: gleiche Reihenfolge, Schaltflächen und Wörter in allen Dominium-Apps</item>
+        <item>Abmelden ist jetzt in den Einstellungen</item>
+    </string-array>
     <string-array name="changelog_1_6_3">
         <item>Die Einstellungen öffnen sich jetzt über das Zahnrad oben rechts</item>
     </string-array>
@@ -240,4 +244,5 @@
         <item>Agenda- und Monats-Widgets (Terminnamen in jedem Feld)</item>
         <item>Offline-Modus</item>
     </string-array>
+    <string name="settings_account">Konto</string>
 </resources>

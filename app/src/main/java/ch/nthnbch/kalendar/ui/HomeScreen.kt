@@ -85,6 +85,7 @@ import ch.nthnbch.kalendar.R
 import ch.nthnbch.kalendar.data.Network
 import ch.nthnbch.kalendar.data.Repository
 import ch.nthnbch.kalendar.data.Settings
+import ch.nthnbch.kalendar.data.Updater
 import ch.nthnbch.kalendar.data.Snapshot
 import ch.nthnbch.kalendar.data.SyncOutcome
 import ch.nthnbch.kalendar.dav.ConflictException
@@ -131,6 +132,7 @@ fun HomeScreen(repository: Repository, link: Link?, onLinkHandled: () -> Unit) {
     var showViews by remember { mutableStateOf(false) }
     var showCalendars by rememberSaveable { mutableStateOf(false) }
     var showSettings by rememberSaveable { mutableStateOf(false) }
+    var showUpdate by remember { mutableStateOf(false) }
     var detail by remember { mutableStateOf<Occurrence?>(null) }
     var editor by remember { mutableStateOf<EditorRequest?>(null) }
     var swipeEdit by remember { mutableStateOf<Occurrence?>(null) }
@@ -202,8 +204,10 @@ fun HomeScreen(repository: Repository, link: Link?, onLinkHandled: () -> Unit) {
         onLinkHandled()
     }
 
+    if (Updater.openSettings.value) LaunchedEffect(Unit) { showSettings = true; showUpdate = true; Updater.openSettings.value = false }
+
     if (showSettings) {
-        SettingsScreen(onClose = { showSettings = false })
+        SettingsScreen(repository, showUpdate, onClose = { showSettings = false; showUpdate = false })
         return
     }
 

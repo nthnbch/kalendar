@@ -103,17 +103,16 @@
     <string name="settings">Impostazioni</string>
     <string name="settings_appearance">Aspetto</string>
     <string name="settings_language">Lingua</string>
-    <string name="settings_system">Predefinito di sistema</string>
+    <string name="settings_system">Sistema</string>
     <string name="settings_theme">Tema</string>
     <string name="settings_theme_light">Chiaro</string>
     <string name="settings_theme_dark">Scuro</string>
-    <string name="settings_notifications">Notifiche</string>
     <string name="settings_replies">Risposte agli inviti</string>
-    <string name="settings_replies_hint">Ricevi una notifica quando un invitato risponde al tuo invito. Controllo a ogni sincronizzazione, circa ogni 15 minuti.</string>
-    <string name="settings_security">Sicurezza</string>
-    <string name="settings_lock">Blocca l\'app</string>
-    <string name="settings_lock_hint">Richiede impronta, volto, PIN, sequenza o password per aprire Kalendium. I widget restano visibili nella schermata iniziale.</string>
-    <string name="settings_lock_unavailable">Imposta prima un blocco schermo (impronta, PIN, sequenza o password) nelle impostazioni di sistema.</string>
+    <string name="settings_replies_hint">Una notifica quando un invitato risponde</string>
+    <string name="settings_security">Sicurezza e privacy</string>
+    <string name="settings_lock">Blocca l’app</string>
+    <string name="settings_lock_hint">Impronta, volto o PIN a ogni apertura. I widget restano visibili</string>
+    <string name="settings_lock_unavailable">Imposta prima un blocco schermo sul telefono</string>
     <string name="settings_version">Versione</string>
     <string name="settings_source">Codice sorgente</string>
     <string name="settings_sync_setup">Configurare la sincronizzazione</string>
@@ -145,11 +144,11 @@
         <item quantity="other">%d settimane prima</item>
     </plurals>
     <string name="settings_updates">Aggiornamenti</string>
-    <string name="settings_update_auto">Cerca aggiornamenti automaticamente</string>
-    <string name="settings_update_auto_hint">Una notifica avvisa quando una nuova versione viene pubblicata su GitHub.</string>
+    <string name="settings_update_auto">Ricerca automatica</string>
+    <string name="settings_update_auto_hint">Una notifica quando esce una nuova versione</string>
     <string name="update_check">Cerca aggiornamenti</string>
-    <string name="update_checking">Ricerca in corso…</string>
-    <string name="update_uptodate">Aggiornato</string>
+    <string name="update_checking">Ricerca…</string>
+    <string name="update_uptodate">Aggiornata</string>
     <string name="update_version_available">Versione %1$s disponibile</string>
     <string name="update_install">Scarica e installa</string>
     <string name="update_downloading">Download in corso…</string>
@@ -171,7 +170,7 @@
     <string name="settings_calendar">Calendario</string>
     <string name="settings_first_day">Primo giorno della settimana</string>
     <string name="settings_week_numbers">Numeri di settimana</string>
-    <string name="settings_week_numbers_hint">Mostrati nelle viste mese e settimana</string>
+    <string name="settings_week_numbers_hint">Nelle viste mese e settimana</string>
     <string name="quick_label">Inserimento rapido</string>
     <string name="quick_hint">es. Dentista giovedì 14:00</string>
     <string name="quick_apply">Compila il modulo</string>
@@ -181,6 +180,11 @@
     <string name="shortcut_new">Nuovo evento</string>
     <string name="shortcut_search">Cerca</string>
     <string name="tile_new">Nuovo evento</string>
+    <string-array name="changelog_1_6_4">
+        <item>Le notifiche di aggiornamento suonano e aprono direttamente l’installazione</item>
+        <item>Impostazioni riorganizzate: stesso ordine, stessi pulsanti e stesse parole in tutte le app Dominium</item>
+        <item>L’uscita dall’account è ora nelle impostazioni</item>
+    </string-array>
     <string-array name="changelog_1_6_3">
         <item>Le impostazioni si aprono ora con l\'ingranaggio in alto a destra</item>
     </string-array>
@@ -244,4 +248,5 @@
         <item>Widget agenda e mese (nomi degli eventi in ogni casella)</item>
         <item>Modalità offline</item>
     </string-array>
+    <string name="settings_account">Account</string>
 </resources>
