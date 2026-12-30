@@ -30,20 +30,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import ch.nthnbch.kalendar.BuildConfig
 import ch.nthnbch.kalendar.R
 import ch.nthnbch.kalendar.data.Settings
 import ch.nthnbch.kalendar.data.Updater
 import kotlinx.coroutines.launch
 import ch.nthnbch.kalendar.data.Settings.Theme
-
-/** DominiumFraktur, for the settings title. */
-private val BrandTitle = TextStyle(fontFamily = FontFamily(Font(R.font.dominiumfraktur_bold, FontWeight.Bold)), fontWeight = FontWeight.Bold, fontSize = 34.sp, lineHeight = 36.sp)
 
 /** Native names: a language must stay recognisable whatever the app is currently set to. */
 private val LANGUAGE_NAMES = mapOf("en" to "English", "fr" to "Français", "de" to "Deutsch", "es" to "Español", "it" to "Italiano")

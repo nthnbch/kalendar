@@ -177,6 +177,9 @@
     <string name="shortcut_new">Neuer Termin</string>
     <string name="shortcut_search">Suchen</string>
     <string name="tile_new">Neuer Termin</string>
+    <string-array name="changelog_1_6_3">
+        <item>Die Einstellungen öffnen sich jetzt über das Zahnrad oben rechts</item>
+    </string-array>
     <string-array name="changelog_1_6_2">
         <item>Neue Einstellungsseite: übersichtlichere Karten, alle Optionen auf einen Blick</item>
     </string-array>

@@ -104,7 +104,7 @@ Startbildschirm lange drücken → *Widgets* → *Kalendium* → *Agenda* oder *
 
 ### 5. Einstellungen
 
-Menü ☰ → *Einstellungen*: Sprache, Design, Benachrichtigungen bei Antworten auf Einladungen, App-Sperre, Updates, Version und Link zum Quellcode ([github.com/nthnbch/kalendium](https://github.com/nthnbch/kalendium)).
+Zahnrad ⚙ oben rechts: Sprache, Design, Benachrichtigungen bei Antworten auf Einladungen, App-Sperre, Updates, Version und Link zum Quellcode ([github.com/nthnbch/kalendium](https://github.com/nthnbch/kalendium)).
 
 ## Für Entwickler: selbst kompilieren
 

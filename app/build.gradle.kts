@@ -24,8 +24,8 @@ android {
         applicationId = "ch.nthnbch.kalendar"
         minSdk = 26
         targetSdk = 36
-        versionCode = 15
-        versionName = "1.6.2"
+        versionCode = 16
+        versionName = "1.6.3"
     }
 
     // Release signing: reads keystore.properties at the project root (git-ignored, never committed).

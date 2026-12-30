@@ -68,8 +68,9 @@ object Format {
         return date.format(DateTimeFormatter.ofPattern(pattern, locale()))
     }
 
-    fun month(month: YearMonth, withYear: Boolean = true): String {
-        val pattern = if (withYear) "LLLL yyyy" else "LLLL"
+    /** [short]: "Sept. 2027" where "Septembre 2027" would not fit. The month alone is never shortened. */
+    fun month(month: YearMonth, withYear: Boolean = true, short: Boolean = false): String {
+        val pattern = if (withYear) (if (short) "LLL yyyy" else "LLLL yyyy") else "LLLL"
         return month.atDay(1).format(DateTimeFormatter.ofPattern(pattern, locale())).capitalized()
     }
 

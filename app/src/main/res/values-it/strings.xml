@@ -181,6 +181,9 @@
     <string name="shortcut_new">Nuovo evento</string>
     <string name="shortcut_search">Cerca</string>
     <string name="tile_new">Nuovo evento</string>
+    <string-array name="changelog_1_6_3">
+        <item>Le impostazioni si aprono ora con l\'ingranaggio in alto a destra</item>
+    </string-array>
     <string-array name="changelog_1_6_2">
         <item>Nuova pagina delle impostazioni: schede più chiare, con tutte le opzioni a colpo d\'occhio</item>
     </string-array>

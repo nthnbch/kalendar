@@ -178,6 +178,9 @@
     <string name="shortcut_new">New event</string>
     <string name="shortcut_search">Search</string>
     <string name="tile_new">New event</string>
+    <string-array name="changelog_1_6_3">
+        <item>Settings now open with the gear at the top right</item>
+    </string-array>
     <string-array name="changelog_1_6_2">
         <item>New settings page: clearer cards, with every option visible at a glance</item>
     </string-array>

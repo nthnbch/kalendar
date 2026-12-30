@@ -103,7 +103,7 @@ Long-press the home screen → *Widgets* → *Kalendium* → *Agenda* or *Month*
 
 ### 5. Settings
 
-Menu ☰ → *Settings*: language, theme, notifications for replies to invitations, app lock, updates, version and a link to the source code ([github.com/nthnbch/kalendium](https://github.com/nthnbch/kalendium)).
+Gear ⚙ at the top right: language, theme, notifications for replies to invitations, app lock, updates, version and a link to the source code ([github.com/nthnbch/kalendium](https://github.com/nthnbch/kalendium)).
 
 ## For developers: build it yourself
 

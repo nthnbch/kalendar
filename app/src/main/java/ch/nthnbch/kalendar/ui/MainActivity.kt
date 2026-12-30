@@ -19,7 +19,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ch.nthnbch.kalendar.R
 import ch.nthnbch.kalendar.data.InfomaniakAuth
 import ch.nthnbch.kalendar.data.Repository
 import ch.nthnbch.kalendar.data.Settings
@@ -72,6 +78,9 @@ class MainActivity : AppCompatActivity() {
         InfomaniakAuth.redirectFrom(this, intent)?.let { redirect = it }
     }
 }
+
+/** The app name and the settings title, the only texts in DominiumFraktur. */
+internal val BrandTitle = TextStyle(fontFamily = FontFamily(Font(R.font.dominiumfraktur_bold, FontWeight.Bold)), fontWeight = FontWeight.Bold, fontSize = 34.sp, lineHeight = 36.sp)
 
 @Composable
 fun KalendiumTheme(content: @Composable () -> Unit) {

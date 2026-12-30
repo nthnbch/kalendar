@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -241,8 +242,8 @@ fun HomeScreen(repository: Repository, link: Link?, onLinkHandled: () -> Unit) {
                     },
                     title = {
                         Text(
-                            Format.month(YearMonth.from(selected), withYear = selected.year != today.year),
-                            fontWeight = FontWeight.SemiBold, maxLines = 1,
+                            Format.month(YearMonth.from(selected), withYear = selected.year != today.year, short = true),
+                            fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         )
                     },
                     actions = {
@@ -271,6 +272,7 @@ fun HomeScreen(repository: Repository, link: Link?, onLinkHandled: () -> Unit) {
                                 }
                             }
                         }
+                        IconButton(onClick = { showSettings = true }, Modifier.size(55.dp)) { Icon(Icons.Filled.Settings, stringResource(R.string.settings)) }
                     },
                 )
                 if (syncing) LinearProgressIndicator(Modifier.fillMaxWidth().height(2.dp)) else Spacer(Modifier.height(2.dp))
@@ -348,7 +350,6 @@ fun HomeScreen(repository: Repository, link: Link?, onLinkHandled: () -> Unit) {
             snapshot = snapshot,
             onDismiss = { showCalendars = false },
             onSync = { scope.launch { report(repository.sync(force = true)) } },
-            onSettings = { showCalendars = false; showSettings = true },
         )
     }
 

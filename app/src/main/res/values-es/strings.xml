@@ -181,6 +181,9 @@
     <string name="shortcut_new">Nuevo evento</string>
     <string name="shortcut_search">Buscar</string>
     <string name="tile_new">Nuevo evento</string>
+    <string-array name="changelog_1_6_3">
+        <item>Los ajustes se abren ahora con la rueda dentada arriba a la derecha</item>
+    </string-array>
     <string-array name="changelog_1_6_2">
         <item>Nueva página de ajustes: tarjetas más claras, con todas las opciones a la vista</item>
     </string-array>

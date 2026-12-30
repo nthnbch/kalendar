@@ -103,7 +103,7 @@ Appui long sur l'écran d'accueil → *Widgets* → *Kalendium* → *Agenda* ou 
 
 ### 5. Réglages
 
-Menu ☰ → *Réglages* : langue, thème, notification des réponses aux invitations, verrouillage de l'app, mises à jour, version et lien vers le code source ([github.com/nthnbch/kalendium](https://github.com/nthnbch/kalendium)).
+Roue dentée ⚙ en haut à droite : langue, thème, notification des réponses aux invitations, verrouillage de l'app, mises à jour, version et lien vers le code source ([github.com/nthnbch/kalendium](https://github.com/nthnbch/kalendium)).
 
 ## Pour les développeurs : compiler soi-même
 
